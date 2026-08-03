@@ -89,7 +89,8 @@ detect_pkg_manager() {
 atomic_write() {
   # $1 = dest path, rest = here-doc content piped
   local dest="$1"
-  local tmpf="${TMPDIR}/$(basename "$dest").$$.$RANDOM"
+  local tmpf
+  tmpf="$(mktemp -p "$TMPDIR" "$(basename "$dest").XXXXXX")"
   mkdir -p "$(dirname "$dest")"
   cat > "$tmpf"
   if [ "$DRY_RUN" -eq 1 ]; then
@@ -142,7 +143,7 @@ if [ "$SKIP_PKGS" -eq 0 ]; then
   if [ "$PKG_MGR" = "pacman" ]; then
     if [ "$DRY_RUN" -eq 1 ]; then
       log "[dry-run] would run: sudo pacman -Syu --noconfirm"
-      log "[dry-run] would run: sudo pacman -S --needed --noconfirm ${PKGS[*]}"
+      log "[dry-run] would run: sudo pacman -S --needed --noconfirm \"\${PKGS[@]}\""
     else
       if [ "$ASSUME_YES" -ne 1 ]; then
         if confirm "Perform system update (pacman -Syu) and install packages?"; then
@@ -162,7 +163,7 @@ if [ "$SKIP_PKGS" -eq 0 ]; then
   else
     # paru/yay or other AUR wrapper
     if [ "$DRY_RUN" -eq 1 ]; then
-      log "[dry-run] would run: ${PKG_MGR} -S --noconfirm --needed ${PKGS[*]}"
+      log "[dry-run] would run: ${PKG_MGR} -S --noconfirm --needed \"\${PKGS[@]}\""
     else
       log "Installing packages via ${PKG_MGR}..."
       "${PKG_MGR}" -S --noconfirm --needed "${PKGS[@]}" | tee -a "$LOG_FILE"
@@ -174,9 +175,9 @@ fi
 
 # Create config directories
 if [ "$DRY_RUN" -eq 1 ]; then
-  log "[dry-run] would create dirs: ~/.config/hypr ~/.config/waybar ~/.config/wofi"
+  log "[dry-run] would create dirs: ${HOME}/.config/hypr ${HOME}/.config/waybar ${HOME}/.config/wofi"
 else
-  mkdir -p ~/.config/hypr ~/.config/waybar ~/.config/wofi
+  mkdir -p "${HOME}/.config/hypr" "${HOME}/.config/waybar" "${HOME}/.config/wofi"
 fi
 
 # Write configs atomically
