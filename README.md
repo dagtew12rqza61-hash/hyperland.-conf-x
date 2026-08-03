@@ -48,6 +48,22 @@ Arch — команда для установки на хостах (без ви
 curl -fsSL https://raw.githubusercontent.com/dagtew12rqza61-hash/hyperland.-conf-x/improve/add-shellcheck/install.sh -o /tmp/hypr-install.sh && chmod +x /tmp/hypr-install.sh && /tmp/hypr-install.sh --yes --enable-services
 ```
 
+One-shot: скачать и установить конфиг и все нужные пакеты
+--------------------------------------------------------
+Эта команда скачает скрипт в /tmp и немедленно выполнит его от текущего пользователя. Скрипт сам вызовет sudo при необходимости для установки пакетов — рекомендуется запускать от обычного пользователя (не от root), чтобы файлы конфигурации записались в ваш $HOME:
+
+```bash
+# Скачать и сразу применить конфигурацию и установить все пакеты (рекомендуется)
+curl -fsSL https://raw.githubusercontent.com/dagtew12rqza61-hash/hyperland.-conf-x/improve/add-shellcheck/install.sh -o /tmp/hypr-install.sh && chmod +x /tmp/hypr-install.sh && /tmp/hypr-install.sh --yes --enable-services
+```
+
+Если вы намеренно хотите запустить установку под root (НЕ рекомендуется — тогда конфиги попадут в /root), используйте sudo:
+
+```bash
+# Запуск от root (не рекомендуется)
+sudo sh -c 'curl -fsSL https://raw.githubusercontent.com/dagtew12rqza61-hash/hyperland.-conf-x/improve/add-shellcheck/install.sh -o /tmp/hypr-install.sh && chmod +x /tmp/hypr-install.sh && /tmp/hypr-install.sh --yes --enable-services'
+```
+
 Скачать скрипт (только скачать и сохранить локально)
 --------------------------------------------------
 Если вы хотите просто скачать скрипт и сохранить его для последующего запуска (без немедленного выполнения), используйте одну из команд ниже.
@@ -58,7 +74,7 @@ curl -fsSL https://raw.githubusercontent.com/dagtew12rqza61-hash/hyperland.-conf
 curl -fsSL https://raw.githubusercontent.com/dagtew12rqza61-hash/hyperland.-conf-x/improve/add-shellcheck/install.sh -o ~/hypr-install.sh && chmod +x ~/hypr-install.sh
 ```
 
-Переместить в системный каталог для удобн��го запуска (требуется sudo):
+Переместить в системный каталог для удобного запуска (требуется sudo):
 
 ```bash
 sudo mv ~/hypr-install.sh /usr/local/bin/hypr-install && sudo chmod +x /usr/local/bin/hypr-install
