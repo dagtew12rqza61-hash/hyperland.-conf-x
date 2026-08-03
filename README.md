@@ -48,11 +48,37 @@ Arch — команда для установки на хостах (без ви
 curl -fsSL https://raw.githubusercontent.com/dagtew12rqza61-hash/hyperland.-conf-x/improve/add-shellcheck/install.sh -o /tmp/hypr-install.sh && chmod +x /tmp/hypr-install.sh && /tmp/hypr-install.sh --yes --enable-services
 ```
 
+Скачать скрипт (только скачать и сохранить локально)
+--------------------------------------------------
+Если вы хотите просто скачать скрипт и сохранить его для последующего запуска (без немедленного выполнения), используйте одну из команд ниже.
+
+Скачать в домашнюю директорию и сделать исполняемым (рекомендуется для ознакомления):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dagtew12rqza61-hash/hyperland.-conf-x/improve/add-shellcheck/install.sh -o ~/hypr-install.sh && chmod +x ~/hypr-install.sh
+```
+
+Переместить в системный каталог для удобн��го запуска (требуется sudo):
+
+```bash
+sudo mv ~/hypr-install.sh /usr/local/bin/hypr-install && sudo chmod +x /usr/local/bin/hypr-install
+```
+
+После этого вы можете запустить скрипт локально как:
+
+```bash
+# посмотреть что будет сделано
+hypr-install --dry-run
+
+# или применить сразу
+hypr-install --yes --enable-services
+```
+
 Важные замечания:
 - Выполняйте команду только на Arch‑подобной системе (не в Git Bash на Windows).
 - Скрипт внутри использует sudo для установки пакетов (pacman/paru/yay). Вас попросят ввести пароль при необходимости.
 - Если вы хотите сначала проверить, что будет сделано, используйте флаг --dry-run вместо --yes.
-- Некоторые пакеты могут быть из AUR; в таких случаях скрипт попытается использовать paru/yay. Убедитесь, что у вас есть AUR‑хелпер или разрешите установку вручную.
+- Некоторые пакеты могут быть из AUR; в таких случаях скрипт попытается использовать paru/yay. Убедитесь, что у вас есть AUR‑помощник или разрешите установку вручную.
 
 Лицензия
 --------
