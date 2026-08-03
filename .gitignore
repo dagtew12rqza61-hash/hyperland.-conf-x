@@ -1,0 +1,15 @@
+# Ignore macOS files
+.DS_Store
+
+# Editor directories
+.idea/
+.vscode/
+
+# Logs and backups
+*.log
+.local/share/hypr-install/
+.config/hypr_backups/
+
+# Temp files
+*.swp
+*~
