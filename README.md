@@ -7,7 +7,7 @@ A clean, lightweight desktop-style setup for **Arch Linux and Arch-based systems
 - Hyprland compositor with red / graphite theme
 - Waybar panel: workspaces, active window, clock, network, audio, brightness, battery and tray
 - Wofi application launcher
-- SwayNotificationCenter notification center
+- SwayNotificationCenter notification center and a Wofi power menu
 - Hyprlock lock screen and Hypridle idle management
 - Hyprpaper wallpaper daemon
 - Kitty terminal and Thunar file manager
@@ -40,7 +40,7 @@ Install config files only: `./install.sh --skip-packages`
 | Super + F | Fullscreen |
 | Super + L | Lock screen |
 | Super + Shift + S | Screenshot area to clipboard |
-| Super + B | Notification center |
+| Super + B | Notification center |\n| Super + Shift + E | Power menu |
 | Super + 1…0 | Switch workspace |
 | Super + Shift + 1…0 | Move window to workspace |
 
