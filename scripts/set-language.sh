@@ -21,6 +21,12 @@ if p.exists():
  for module,key in [("custom/launcher","apps"),("custom/terminal","term"),("custom/files","files"),("custom/screenshot","shot"),("custom/notifications","notify"),("custom/power","power")]: d[module]["tooltip-format"]=v(key)
  d["network"]["format-ethernet"]="󰈀  "+v("on"); d["network"]["format-disconnected"]="󰖪  "+v("off"); d["pulseaudio"]["format-muted"]="󰝟  "+v("mute")
  p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+p=r/"waybar/dock.json"
+if p.exists():
+ d=json.loads(p.read_text(encoding="utf-8"))
+ for module,key in [("custom/launcher","apps"),("custom/terminal","term"),("custom/files","files"),("custom/screenshot","shot"),("custom/notifications","notify"),("custom/power","power")]:
+  if module in d: d[module]["tooltip-format"]=v(key)
+ p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 p=r/"swaync/config.json"
 if p.exists():
  d=json.loads(p.read_text(encoding="utf-8")); w=d.setdefault("widget-config",{})

@@ -4,10 +4,10 @@ A lightweight, polished Hyprland desktop for Arch Linux and compatible systems.
 
 ## Features
 - Red graphite theme, custom wallpaper and original SVG icons.
-- Waybar, Wofi launcher and SwayNC notification center.
+- Waybar top panel, a bottom dock with running-window indicators, Wofi launcher and SwayNC notification center.
 - Animations, rounded corners, subtle blur and red active-window borders.
 - Russian, Ukrainian and English interface.
-- Installer with backups and dry-run mode.
+- Installer with timestamped backups, an exclusive lock, validation, dry-run and rollback on deployment errors.
 
 ## Install
 Run as your normal user, never with sudo:

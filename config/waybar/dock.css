@@ -1,0 +1,57 @@
+* {
+  font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free";
+  font-size: 17px;
+  min-height: 0;
+  border: none;
+}
+window#waybar {
+  background: transparent;
+  color: #e8edf5;
+}
+.modules-center {
+  margin: 0 0 7px 0;
+  padding: 5px 9px;
+  background: rgba(8, 12, 20, .96);
+  border: 1px solid rgba(230, 0, 26, .58);
+  border-radius: 18px;
+}
+#taskbar { padding: 0 4px; }
+#taskbar button,
+#custom-launcher, #custom-terminal, #custom-files,
+#custom-screenshot, #custom-notifications, #custom-power {
+  min-width: 42px;
+  min-height: 42px;
+  margin: 2px 3px;
+  padding: 0 10px;
+  color: #d8e0eb;
+  background: rgba(28, 35, 48, .82);
+  border: 1px solid rgba(91, 106, 128, .28);
+  border-radius: 12px;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+#taskbar button.active {
+  color: #fff;
+  background: rgba(158, 0, 18, .78);
+  border-color: #ff5267;
+  box-shadow: inset 0 -2px #ff5267;
+}
+#taskbar button:hover,
+#custom-launcher:hover, #custom-terminal:hover, #custom-files:hover,
+#custom-screenshot:hover, #custom-notifications:hover, #custom-power:hover {
+  color: #fff;
+  background: #8f1025;
+  border-color: #ff5267;
+}
+#custom-launcher {
+  color: #fff;
+  background: linear-gradient(135deg, #b50922, #650d1a);
+  border-color: #e6001a;
+}
+#custom-power { color: #ff5267; }
+tooltip {
+  padding: 7px 10px;
+  color: #e8edf5;
+  background: #0b111c;
+  border: 1px solid #9e0012;
+  border-radius: 9px;
+}

@@ -11,11 +11,12 @@ A clean, lightweight Hyprland desktop for Arch Linux and Arch-based distribution
 ## Features
 
 - Custom 1920×1080 wallpaper and matching SVG icons
-- Compact Waybar, Wofi launcher and SwayNotificationCenter
+- Compact Waybar top panel and a separate bottom dock with running-window indicators
+- Wofi launcher and SwayNotificationCenter
 - Hyprland animations, rounded corners, subtle blur and red focus borders
-- US/RU keyboard layouts with Alt+Shift switching
-- One-command language switch: Russian, Ukrainian or English
-- Safe installer with timestamped backups, dry-run and package-skip options
+- US/RU/UK keyboard layouts with Alt+Shift switching
+- Russian, Ukrainian and English interface
+- Installer with timestamped backups, exclusive lock, validation, dry-run and deployment rollback
 - No AUR packages and no automatic full system upgrade
 
 ## Install
@@ -25,54 +26,16 @@ Run as your normal user, never with sudo:
 ```bash
 git clone https://github.com/dagtew12rqza61-hash/hyperland.-conf-x.git
 cd hyperland.-conf-x
-./install.sh
-```
-
-Choose a language during installation:
-
-```bash
-./install.sh --lang ru
-./install.sh --lang uk
 ./install.sh --lang en
-./install.sh --lang auto
 ```
 
-Change it later without reinstalling:
+Choose a language with `./install.sh --lang ru|uk|en|auto`. Change it later with `hypr-simple-set-language ru|uk|en|auto`.
 
-```bash
-hypr-simple-set-language ru
-hypr-simple-set-language uk
-hypr-simple-set-language en
-hypr-simple-set-language auto
-```
+Run `./install.sh --dry-run` to validate without changing the system. Use `./install.sh --skip-packages` to deploy configuration only, or `./install.sh --yes` for non-interactive package installation.
 
-Preview package actions with `./install.sh --dry-run`. Install only configuration and assets with `./install.sh --skip-packages`. Use `./install.sh --yes` for non-interactive package installation.
+## Maintenance
 
-## Shortcuts
-
-| Shortcut | Action |
-|---|---|
-| Super + Enter | Terminal |
-| Super + E | File manager |
-| Super + D | App launcher |
-| Super + Q | Close window |
-| Super + V | Toggle floating |
-| Super + F | Fullscreen |
-| Super + L | Lock screen |
-| Super + Shift + S | Screenshot to clipboard |
-| Super + B | Notification center |
-| Super + Shift + E | Power menu |
-| Super + 1…0 | Switch workspace |
-| Super + Shift + 1…0 | Move window to workspace |
-
-## Safety and maintenance
-
-- Existing configuration files and custom assets are backed up before replacement.
-- Identical configuration files are left untouched.
-- Backups: `~/.local/share/hypr-simple-backup/`.
-- Wallpaper: `~/.local/share/backgrounds/hypr-simple.png`.
-- Language preference: `~/.config/hypr-simple/language`.
-- Review `install.sh` and use `--dry-run` before installation.
+Run `hypr-simple-doctor` inside the installed system. Backups are stored in `~/.local/share/hypr-simple-backup/`. The installer never removes user backups or rewrites Git history.
 
 ## License
 

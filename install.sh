@@ -12,9 +12,25 @@ YES=0
 LANGUAGE=auto
 TMP_FILES=()
 STAGE_DIRS=()
+TRANSACTION_TARGETS=()
+TRANSACTION_BACKUPS=()
 usage() { printf '%s\n' "Usage: ./install.sh [--lang auto|ru|uk|en] [--dry-run] [--skip-packages] [--yes] [--help]"; }
 cleanup() { local f; for f in "${TMP_FILES[@]}"; do [[ -n "$f" ]] && rm -f -- "$f"; done; for f in "${STAGE_DIRS[@]}"; do [[ -n "$f" ]] && rm -rf -- "$f"; done; }
+track_target() { TRANSACTION_TARGETS+=("$1"); TRANSACTION_BACKUPS+=("$2"); }
+rollback() {
+  local status="${1:-1}" i target backup
+  set +e
+  for ((i=${#TRANSACTION_TARGETS[@]}-1; i>=0; i--)); do
+    target="${TRANSACTION_TARGETS[$i]}"; backup="${TRANSACTION_BACKUPS[$i]}"
+    rm -rf -- "$target"
+    if [[ -e "$backup" || -L "$backup" ]]; then mkdir -p "$(dirname "$target")"; cp -a -- "$backup" "$target"; fi
+  done
+  printf 'Installation failed; rollback attempted. Backup: %s\\n' "$BACKUP" >&2
+  exit "$status"
+}
+on_error() { local status=$?; if (("${#TRANSACTION_TARGETS[@]}")); then rollback "$status"; fi; exit "$status"; }
 trap cleanup EXIT
+trap on_error ERR
 while (($#)); do
   case "$1" in
     --dry-run) DRY_RUN=1 ;;
@@ -27,6 +43,9 @@ while (($#)); do
   shift
 done
 [[ $EUID -ne 0 ]] || { echo "Run as your normal user, not with sudo." >&2; exit 1; }
+mkdir -p "$HOME/.cache"
+exec 9>"$HOME/.cache/hypr-simple-install.lock"
+flock -n 9 || { echo "Another HYPR SIMPLE installation is already running." >&2; exit 1; }
 command -v pacman >/dev/null 2>&1 || { echo "Arch Linux or an Arch-based system with pacman is required." >&2; exit 1; }
 [[ -d "$ROOT/config" && -d "$ROOT/assets/icons" && -f "$ROOT/assets/wallpaper.svg" && -f "$ROOT/scripts/set-language.sh" ]] || { echo "Project files are incomplete. Re-clone the repository." >&2; exit 1; }
 bash -n "$ROOT/scripts/set-language.sh"
@@ -63,6 +82,7 @@ install_config() {
   local src="$1" dst="$2" rel mode tmp
   rel="${dst#"$CONFIG_DIR"/}"
   if backup_if_needed "$src" "$dst" "$rel"; then
+    track_target "$dst" "$BACKUP/$rel"
     mkdir -p "$(dirname "$dst")"
     mode=0644
     [[ "$src" == *.sh ]] && mode=0755
@@ -86,23 +106,26 @@ if [[ -e "$WALL_DIR/hypr-simple.png" || -L "$WALL_DIR/hypr-simple.png" ]]; then
   mkdir -p "$BACKUP/backgrounds"
   cp -a -- "$WALL_DIR/hypr-simple.png" "$BACKUP/backgrounds/"
 fi
+track_target "$WALL_DIR/hypr-simple.png" "$BACKUP/backgrounds/hypr-simple.png"
 mv -f -- "$wall_tmp" "$WALL_DIR/hypr-simple.png"
-icon_stage="$ICON_DIR.new.$"
-icon_old="$ICON_DIR.old.$"
+icon_stage="${ICON_DIR}.new.${BASHPID}"
+icon_old="${ICON_DIR}.old.${BASHPID}"
 STAGE_DIRS+=("$icon_stage" "$icon_old")
 mkdir -p "$icon_stage"
 cp -a "$ROOT/assets/icons/." "$icon_stage/"
 if [[ -e "$ICON_DIR" || -L "$ICON_DIR" ]]; then
   mkdir -p "$BACKUP/icons"
   cp -a -- "$ICON_DIR" "$BACKUP/icons/"
+  track_target "$ICON_DIR" "$BACKUP/icons/$(basename "$ICON_DIR")"
   mv -- "$ICON_DIR" "$icon_old"
   if ! mv -T -- "$icon_stage" "$ICON_DIR"; then
     mv -- "$icon_old" "$ICON_DIR"
-    echo "Icon deployment failed; previous icons restored." >&2
-    exit 1
+    echo "Icon deployment failed; rolling back deployment." >&2
+    rollback 1
   fi
   rm -rf -- "$icon_old"
 else
+  track_target "$ICON_DIR" "$BACKUP/icons/$(basename "$ICON_DIR")"
   mv -T -- "$icon_stage" "$ICON_DIR"
 fi
 if [[ -f "$WALL_DIR/hypr-simple.svg" ]]; then mkdir -p "$BACKUP/backgrounds"; cp -a "$WALL_DIR/hypr-simple.svg" "$BACKUP/backgrounds/"; rm -f "$WALL_DIR/hypr-simple.svg"; fi

@@ -3,13 +3,17 @@
 Легкий і охайний робочий стіл Hyprland для Arch Linux та сумісних систем.
 
 ## Можливості
+
 - Червоно-графітова тема, власні шпалери та SVG-іконки.
-- Waybar, меню Wofi, центр сповіщень SwayNC.
+- Верхня панель Waybar і нижній Dock з індикаторами запущених вікон.
+- Меню Wofi та центр сповіщень SwayNC.
 - Анімації, заокруглення, легке розмиття та червоне підсвічування активного вікна.
+- Розкладки US/RU/UA з перемиканням Alt+Shift.
 - Український, російський та англійський інтерфейс.
-- Інсталятор із резервними копіями та попереднім переглядом.
+- Інсталятор із резервними копіями, блокуванням паралельного запуску, перевірками та відкатом у разі помилки.
 
 ## Встановлення
+
 Запускайте від звичайного користувача, не через sudo:
 
 ```bash
@@ -18,17 +22,12 @@ cd hyperland.-conf-x
 ./install.sh --lang uk
 ```
 
-Змінити мову: `hypr-simple-set-language uk`, `hypr-simple-set-language ru`, `hypr-simple-set-language en` або `hypr-simple-set-language auto`.
+Мова: `./install.sh --lang uk|ru|en|auto`. Після встановлення: `hypr-simple-set-language uk|ru|en|auto`.
 
-Перевірка: `./install.sh --dry-run`. Без встановлення пакунків: `./install.sh --skip-packages`.
+Перевірка без змін: `./install.sh --dry-run`. Без встановлення пакунків: `./install.sh --skip-packages`. Діагностика: `hypr-simple-doctor`.
 
-## Гарячі клавіші
-- Super+Enter — термінал; Super+E — файли; Super+D — меню програм.
-- Super+Q — закрити вікно; Super+L — блокування.
-- Super+Shift+S — знімок екрана; Super+B — сповіщення.
-- Super+Shift+E — меню живлення.
-
-Резервні копії: `~/.local/share/hypr-simple-backup/`.
+Резервні копії: `~/.local/share/hypr-simple-backup/`. Інсталятор не видаляє резервні копії користувача та не переписує історію Git.
 
 ## Ліцензія
+
 MIT
