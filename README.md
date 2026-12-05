@@ -1,105 +1,57 @@
-# hyperland.-conf-x
+# Hypr Simple Environment
 
-Репозиторий с минимальной конфигурацией для Hyprland, Waybar и Wofi.
+A clean, lightweight desktop-style setup for **Arch Linux and Arch-based systems** using the stable Hyprland package from the official repositories.
 
-Этот репозиторий был очищён и заменён минимальным набором файлов:
-- README.md (этот файл)
-- install.sh (улучшенный установщик конфигураций)
-- .gitignore
-- LICENSE (MIT)
+## Included
 
-Внимание: операция была разрушительной — весь предыдущий контент ветки main был заменён единым коммитом.
+- Hyprland compositor with red / graphite theme
+- Waybar panel: workspaces, active window, clock, network, audio, brightness, battery and tray
+- Wofi application launcher
+- SwayNotificationCenter notification center
+- Hyprlock lock screen and Hypridle idle management
+- Hyprpaper wallpaper daemon
+- Kitty terminal and Thunar file manager
+- Screenshot, clipboard, brightness and media key bindings
+- US/RU layouts with Alt+Shift switching
 
-Использование
-------------
-Скрипт install.sh предназначен для Arch-подобных систем. Он создаёт бэкапы существующих конфигураций, устанавливает пакеты (через pacman/paru/yay), пишет конфигурации в ~/.config и может включать user‑systemd юниты для waybar и nwg-dock.
+## Install
 
-Примеры:
-
-- Просмотреть что будет сделано (dry-run):
-
-  ./install.sh --dry-run
-
-- Установить без запроса подтверждения (предположить Yes):
-
-  ./install.sh --yes
-
-- Пропустить установку пакетов (только запись конфигураций/бэкап):
-
-  ./install.sh --skip-pkgs
-
-- Положить бэкапы в другой каталог:
-
-  ./install.sh --backup-dir /path/to/backups
-
-Опции скрипта:
-- --help            Показать справку
-- --dry-run         Не вносить изменений, только показать что будет сделано
-- --yes             Не спрашивать подтверждений
-- --backup-dir DIR  Каталог для бэкапов
-- --skip-pkgs       Не устанавливать пакеты
-- --enable-services Включить и запустить systemd --user юниты для waybar и nwg-dock
-
-Arch — команда для установки на хостах (без виртуалок)
------------------------------------------------------
-Если у вас реальная Arch‑система (не VM/контейнер) и вы хотите сразу установить все пакеты и применить конфигурации, выполните эту команду (скачает скрипт, сделает его исполняемым и запустит с подтверждением Yes и включением user‑сервисов):
+Run as your normal user, not as root:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/dagtew12rqza61-hash/hyperland.-conf-x/improve/add-shellcheck/install.sh -o /tmp/hypr-install.sh && chmod +x /tmp/hypr-install.sh && /tmp/hypr-install.sh --yes --enable-services
+git clone https://github.com/dagtew12rqza61-hash/hyperland.-conf-x.git
+cd hyperland.-conf-x
+./install.sh
 ```
 
-One-shot: скачать и установить конфиг и все нужные пакеты
---------------------------------------------------------
-Эта команда скачает скрипт в /tmp и немедленно выполнит его от текущего пользователя. Скрипт сам вызовет sudo при необходимости для установки пакетов — рекомендуется запускать от обычного пользователя (не от root), чтобы файлы конфигурации записались в ваш $HOME:
+Preview first: `./install.sh --dry-run`
 
-```bash
-# Скачать и сразу применить конфигурацию и установить все пакеты (рекомендуется)
-curl -fsSL https://raw.githubusercontent.com/dagtew12rqza61-hash/hyperland.-conf-x/improve/add-shellcheck/install.sh -o /tmp/hypr-install.sh && chmod +x /tmp/hypr-install.sh && /tmp/hypr-install.sh --yes --enable-services
-```
+Install config files only: `./install.sh --skip-packages`
 
-Если вы намеренно хотите запустить установку под root (НЕ рекомендуется — тогда конфиги попадут в /root), используйте sudo:
+## Shortcuts
 
-```bash
-# Запуск от root (не рекомендуется)
-sudo sh -c 'curl -fsSL https://raw.githubusercontent.com/dagtew12rqza61-hash/hyperland.-conf-x/improve/add-shellcheck/install.sh -o /tmp/hypr-install.sh && chmod +x /tmp/hypr-install.sh && /tmp/hypr-install.sh --yes --enable-services'
-```
+| Shortcut | Action |
+|---|---|
+| Super + Enter | Terminal |
+| Super + E | File manager |
+| Super + D | App launcher |
+| Super + Q | Close window |
+| Super + V | Toggle floating |
+| Super + F | Fullscreen |
+| Super + L | Lock screen |
+| Super + Shift + S | Screenshot area to clipboard |
+| Super + B | Notification center |
+| Super + 1…0 | Switch workspace |
+| Super + Shift + 1…0 | Move window to workspace |
 
-Скачать скрипт (только скачать и сохранить локально)
---------------------------------------------------
-Если вы хотите просто скачать скрипт и сохранить его для последующего запуска (без немедленного выполнения), используйте одну из команд ниже.
+## Notes
 
-Скачать в домашнюю директорию и сделать исполняемым (рекомендуется для ознакомления):
+- Existing config files are backed up under `~/.local/share/hypr-simple-backup/`.
+- Official pacman packages only; no AUR packages and no automatic full system upgrade.
+- Review `install.sh` before running. Use `--dry-run` to preview.
+- Set your image path in `~/.config/hypr/hyprpaper.conf`.
+- Monitor layout is automatic by default. Custom monitor settings can be added to `~/.config/hypr/hyprland.conf`.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/dagtew12rqza61-hash/hyperland.-conf-x/improve/add-shellcheck/install.sh -o ~/hypr-install.sh && chmod +x ~/hypr-install.sh
-```
+## License
 
-Переместить в системный каталог для удобного запуска (требуется sudo):
-
-```bash
-sudo mv ~/hypr-install.sh /usr/local/bin/hypr-install && sudo chmod +x /usr/local/bin/hypr-install
-```
-
-После этого вы можете запустить скрипт локально как:
-
-```bash
-# посмотреть что будет сделано
-hypr-install --dry-run
-
-# или применить сразу
-hypr-install --yes --enable-services
-```
-
-Важные замечания:
-- Выполняйте команду только на Arch‑подобной системе (не в Git Bash на Windows).
-- Скрипт внутри использует sudo для установки пакетов (pacman/paru/yay). Вас попросят ввести пароль при необходимости.
-- Если вы хотите сначала проверить, что будет сделано, используйте флаг --dry-run вместо --yes.
-- Некоторые пакеты могут быть из AUR; в таких случаях скрипт попытается использовать paru/yay. Убедитесь, что у вас есть AUR‑помощник или разрешите установку вручную.
-
-Лицензия
---------
-Проект лицензирован под MIT (см. LICENSE).
-
-Контакты
---------
-Репозиторий: https://github.com/dagtew12rqza61-hash/hyperland.-conf-x
+MIT
