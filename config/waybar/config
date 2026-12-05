@@ -65,10 +65,7 @@
   "hyprland/window": {
     "format": "  {}",
     "max-length": 38,
-    "separate-outputs": true,
-    "rewrite": {
-      "": "Desktop"
-    }
+    "separate-outputs": true
   },
   "clock": {
     "format": "  {:%H:%M}",
