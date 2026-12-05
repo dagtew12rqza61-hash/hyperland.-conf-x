@@ -1,16 +1,16 @@
 # HYPR SIMPLE — RED GRAPHITE
 
-A clean, cohesive Hyprland desktop for Arch Linux. Original visual identity, restrained red accents, graphite surfaces and only practical desktop components. No imported dotfiles or bundled third-party themes.
+A clean, original Hyprland desktop for Arch Linux. Graphite surfaces, restrained red accents, consistent spacing and a minimal set of useful desktop components.
 
-## Design
+## Included
 
-- Original dark graphite wallpaper and matching desktop palette
-- Custom HYPR SIMPLE mark and a small matching SVG icon set
-- Compact Waybar with launcher, terminal, files, screenshot, workspaces, clock, system tray and status controls
+- Custom 1920×1080 wallpaper, rendered to PNG during installation
+- Original matching SVG brand and application icons
+- Compact Waybar with app launcher, terminal, file manager, screenshot, workspaces, clock and status controls
 - Matching Wofi launcher and SwayNotificationCenter
-- Smooth Hyprland borders, blur and restrained animations
+- Hyprland animations, rounded corners, subtle blur and red focus borders
 - US/RU keyboard layouts with Alt+Shift switching
-- Wallpaper is installed locally and applied automatically by Hyprpaper
+- Hyprpaper configuration using the current wallpaper block syntax
 
 ## Install
 
@@ -23,16 +23,22 @@ chmod +x install.sh
 ./install.sh
 ```
 
-Preview without changing the system:
+Preview changes:
 
 ```bash
 ./install.sh --dry-run
 ```
 
-Install only configuration, wallpaper and icons:
+Install configuration and assets without installing packages:
 
 ```bash
 ./install.sh --skip-packages
+```
+
+Non-interactive package installation:
+
+```bash
+./install.sh --yes
 ```
 
 ## Shortcuts
@@ -41,25 +47,28 @@ Install only configuration, wallpaper and icons:
 |---|---|
 | Super + Enter | Terminal |
 | Super + E | File manager |
-| Super + D | Application launcher |
+| Super + D | App launcher |
 | Super + Q | Close window |
 | Super + V | Toggle floating |
 | Super + F | Fullscreen |
 | Super + L | Lock screen |
-| Super + Shift + S | Screenshot area to clipboard |
+| Super + Shift + S | Screenshot to clipboard |
 | Super + B | Notification center |
 | Super + Shift + E | Power menu |
 | Super + 1…0 | Switch workspace |
 | Super + Shift + 1…0 | Move window to workspace |
 
-## Safety and customization
+## Safety and maintenance
 
-- Existing files are backed up under `~/.local/share/hypr-simple-backup/`.
-- Only official pacman packages are used. No AUR and no automatic full system upgrade.
-- The installer saves a timestamped backup before replacing existing config files.
-- Wallpaper: `~/.local/share/backgrounds/hypr-simple.svg`.
-- Original SVG assets: `assets/`.
-- Review `install.sh` and use `--dry-run` before installation.
+- Existing configuration files are backed up before replacement.
+- Existing wallpaper and custom icon directory are backed up too.
+- Identical configuration files are left untouched.
+- Obsolete project wallpaper helper is removed after being backed up.
+- No AUR packages and no automatic full system upgrade.
+- Backups: `~/.local/share/hypr-simple-backup/`.
+- Wallpaper: `~/.local/share/backgrounds/hypr-simple.png`.
+- SVG source assets: `assets/`.
+- Review `install.sh` and run `--dry-run` before installation.
 
 ## License
 
