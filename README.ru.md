@@ -20,7 +20,7 @@ cd hyperland.-conf-x
 
 Сменить язык: `hypr-simple-set-language ru`, `hypr-simple-set-language uk`, `hypr-simple-set-language en` или `hypr-simple-set-language auto`.
 
-Проверка: `./install.sh --dry-run`. Без установки пакетов: `./install.sh --skip-packages`.
+Проверка перед установкой: `./install.sh --dry-run`. Без установки пакетов: `./install.sh --skip-packages`. После установки запустите диагностику: `hypr-simple-doctor` — она проверит зависимости, наличие конфигов, JSON и ошибки Hyprland в активном сеансе.\n\nРазработчикам: `bash tests/smoke.sh` проверяет синтаксис shell-скриптов и JSON-конфиги; GitHub Actions запускает эти проверки при push и pull request.
 
 ## Горячие клавиши
 - Super+Enter — терминал; Super+E — файлы; Super+D — меню приложений.
