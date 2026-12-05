@@ -1,13 +1,56 @@
-* { font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free"; font-size: 12px; min-height: 0; }
-window#waybar { background: rgba(11, 17, 28, 0.94); color: #e8edf5; border-bottom: 2px solid #e6001a; }
-#custom-arch, #workspaces, #window, #clock, #network, #pulseaudio, #backlight, #battery, #tray, #custom-notifications {
-  padding: 0 10px; margin: 4px 2px; border-radius: 8px; background: rgba(30, 42, 59, 0.78);
+* {
+  font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free";
+  font-size: 12px;
+  min-height: 0;
 }
-#custom-arch { color: #ff1835; font-size: 17px; padding: 0 14px; }
-#workspaces button { color: #aeb9c9; padding: 0 8px; margin: 3px 2px; border-radius: 6px; }
-#workspaces button.active { color: #fff; background: #9e0012; }
+window#waybar {
+  background: rgba(11, 17, 28, 0.96);
+  color: #e8edf5;
+  border-bottom: 2px solid #e6001a;
+}
+#custom-arch, #custom-launcher, #custom-terminal, #custom-files, #custom-browser,
+#custom-settings, #custom-screenshot, #workspaces, #window, #clock, #network,
+#pulseaudio, #backlight, #battery, #tray, #custom-notifications, #custom-power {
+  padding: 0 10px;
+  margin: 4px 2px;
+  border-radius: 8px;
+  background: rgba(30, 42, 59, 0.82);
+}
+#custom-arch {
+  color: #ff1835;
+  font-size: 17px;
+  padding: 0 13px;
+  background: rgba(158, 0, 18, 0.32);
+}
+#custom-launcher {
+  color: #ff5267;
+  background: rgba(158, 0, 18, 0.42);
+  padding: 0 13px;
+  font-size: 15px;
+}
+#custom-terminal, #custom-files, #custom-browser, #custom-settings,
+#custom-screenshot, #custom-notifications, #custom-power {
+  font-size: 15px;
+  padding: 0 12px;
+}
+#custom-power {
+  color: #ff5267;
+  background: rgba(158, 0, 18, 0.35);
+}
+#custom-arch:hover, #custom-launcher:hover, #custom-terminal:hover,
+#custom-files:hover, #custom-browser:hover, #custom-settings:hover,
+#custom-screenshot:hover, #custom-notifications:hover, #custom-power:hover {
+  background: rgba(230, 0, 26, 0.48);
+  color: #ffffff;
+}
+#workspaces button {
+  color: #aeb9c9;
+  padding: 0 8px;
+  margin: 3px 2px;
+  border-radius: 6px;
+}
+#workspaces button.active { color: #ffffff; background: #9e0012; }
 #workspaces button:hover { background: rgba(230, 0, 26, 0.35); }
-#clock { color: #fff; font-weight: bold; }
+#clock { color: #ffffff; font-weight: bold; }
 #battery.warning { color: #ffb454; }
 #battery.critical { color: #ff1835; }
-#custom-notifications { color: #ff5267; }
