@@ -1,45 +1,52 @@
 # HYPR SIMPLE — RED GRAPHITE
 
-A clean, original Hyprland desktop for Arch Linux. Graphite surfaces, restrained red accents, consistent spacing and a minimal set of useful desktop components.
+[Русский](README.ru.md) · [Українська](README.uk.md) · [English](README.en.md)
 
-## Included
+A clean, lightweight Hyprland desktop for Arch Linux and Arch-based distributions. Graphite surfaces, restrained red accents, original icons and a consistent interface.
 
-- Custom 1920×1080 wallpaper, rendered to PNG during installation
-- Original matching SVG brand and application icons
-- Compact Waybar with app launcher, terminal, file manager, screenshot, workspaces, clock and status controls
-- Matching Wofi launcher and SwayNotificationCenter
+## Preview
+
+![HYPR SIMPLE desktop preview](assets/preview.png)
+
+## Features
+
+- Custom 1920×1080 wallpaper and matching SVG icons
+- Compact Waybar, Wofi launcher and SwayNotificationCenter
 - Hyprland animations, rounded corners, subtle blur and red focus borders
 - US/RU keyboard layouts with Alt+Shift switching
-- Hyprpaper configuration using the current wallpaper block syntax
+- One-command language switch: Russian, Ukrainian or English
+- Safe installer with timestamped backups, dry-run and package-skip options
+- No AUR packages and no automatic full system upgrade
 
 ## Install
 
-Run as your normal user, not with sudo:
+Run as your normal user, never with sudo:
 
 ```bash
 git clone https://github.com/dagtew12rqza61-hash/hyperland.-conf-x.git
 cd hyperland.-conf-x
-chmod +x install.sh
 ./install.sh
 ```
 
-Preview changes:
+Choose a language during installation:
 
 ```bash
-./install.sh --dry-run
+./install.sh --lang ru
+./install.sh --lang uk
+./install.sh --lang en
+./install.sh --lang auto
 ```
 
-Install configuration and assets without installing packages:
+Change it later without reinstalling:
 
 ```bash
-./install.sh --skip-packages
+hypr-simple-set-language ru
+hypr-simple-set-language uk
+hypr-simple-set-language en
+hypr-simple-set-language auto
 ```
 
-Non-interactive package installation:
-
-```bash
-./install.sh --yes
-```
+Preview package actions with `./install.sh --dry-run`. Install only configuration and assets with `./install.sh --skip-packages`. Use `./install.sh --yes` for non-interactive package installation.
 
 ## Shortcuts
 
@@ -60,15 +67,12 @@ Non-interactive package installation:
 
 ## Safety and maintenance
 
-- Existing configuration files are backed up before replacement.
-- Existing wallpaper and custom icon directory are backed up too.
+- Existing configuration files and custom assets are backed up before replacement.
 - Identical configuration files are left untouched.
-- Obsolete project wallpaper helper is removed after being backed up.
-- No AUR packages and no automatic full system upgrade.
 - Backups: `~/.local/share/hypr-simple-backup/`.
 - Wallpaper: `~/.local/share/backgrounds/hypr-simple.png`.
-- SVG source assets: `assets/`.
-- Review `install.sh` and run `--dry-run` before installation.
+- Language preference: `~/.config/hypr-simple/language`.
+- Review `install.sh` and use `--dry-run` before installation.
 
 ## License
 
