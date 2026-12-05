@@ -43,7 +43,7 @@ install_config() {
   rel="${dst#"$CONFIG_DIR"/}"
   if backup_if_needed "$src" "$dst" "$rel"; then
     if [[ $DRY_RUN -eq 1 ]]; then printf "[dry-run] install %s -> %s\n" "$src" "$dst"; else mkdir -p "$(dirname "$dst")"; mode=0644; [[ "$src" == *.sh ]] && mode=0755; install -m "$mode" "$src" "$dst"; fi
-  else printf "[skip] unchanged %s\n "$dst"; fi
+  else printf "[skip] unchanged %s\n" "$dst"; fi
 }
 while IFS= read -r -d "" src; do
   rel="${src#"$ROOT/config/"}"
