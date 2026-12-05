@@ -51,12 +51,14 @@ while IFS= read -r -d "" src; do
 done < <(find "$ROOT/config" -type f -print0 | sort -z)
 if [[ $DRY_RUN -eq 1 ]]; then printf "[dry-run] render wallpaper, back up prior assets and remove obsolete project helper\n"; exit 0; fi
 command -v rsvg-convert >/dev/null 2>&1 || { echo "rsvg-convert is missing; install librsvg." >&2; exit 1; }
-mkdir -p "$WALL_DIR" "$ICON_DIR"
+mkdir -p "$WALL_DIR"
 if [[ -e "$WALL_DIR/hypr-simple.png" ]]; then mkdir -p "$BACKUP/backgrounds"; cp -a "$WALL_DIR/hypr-simple.png" "$BACKUP/backgrounds/"; fi
 rsvg-convert -w 1920 -h 1080 "$ROOT/assets/wallpaper.svg" -o "$WALL_DIR/hypr-simple.png.tmp"
 mv "$WALL_DIR/hypr-simple.png.tmp" "$WALL_DIR/hypr-simple.png"
-if [[ -e "$ICON_DIR" ]]; then mkdir -p "$BACKUP/icons"; cp -a "$ICON_DIR" "$BACKUP/icons/"; fi
+if [[ -e "$ICON_DIR" ]]; then mkdir -p "$BACKUP/icons"; cp -a "$ICON_DIR" "$BACKUP/icons/"; rm -rf "$ICON_DIR"; fi
+mkdir -p "$ICON_DIR"
 cp -a "$ROOT/assets/icons/." "$ICON_DIR/"
+if [[ -f "$WALL_DIR/hypr-simple.svg" ]]; then mkdir -p "$BACKUP/backgrounds"; cp -a "$WALL_DIR/hypr-simple.svg" "$BACKUP/backgrounds/"; rm -f "$WALL_DIR/hypr-simple.svg"; fi
 if [[ -f "$CONFIG_DIR/hypr/set-wallpaper.sh" ]]; then mkdir -p "$BACKUP/hypr"; cp -a "$CONFIG_DIR/hypr/set-wallpaper.sh" "$BACKUP/hypr/"; rm -f "$CONFIG_DIR/hypr/set-wallpaper.sh"; fi
 echo "Installation complete."
 echo "Backup: $BACKUP"
