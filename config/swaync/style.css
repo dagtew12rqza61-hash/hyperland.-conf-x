@@ -1,7 +1,66 @@
-* { font-family: "JetBrainsMono Nerd Font"; font-size: 12px; }
-.control-center { background: rgba(8,12,20,.97); border: 1px solid rgba(255,82,103,.65); border-radius: 16px; color: #e8edf5; padding: 8px; }
-.notification { background: #121a27; border: 1px solid #303b4c; border-radius: 12px; margin: 6px; padding: 8px; }
-.notification-content { color: #e8edf5; } .summary { color: #fff; font-weight: bold; } .body { color: #aeb9c9; }
-.widget-title { color: #ff5267; padding: 12px; font-weight: bold; } .widget-dnd { color: #cbd4e0; padding: 8px 12px; }
-button { background: #1a2433; color: #e8edf5; border: 1px solid #343b49; border-radius: 8px; }
-button:hover { background: #650d1a; }
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 12px;
+}
+.control-center {
+  min-width: 360px;
+  padding: 10px;
+  color: #e8edf5;
+  background: rgba(7, 11, 18, .98);
+  border: 1px solid rgba(255, 82, 103, .62);
+  border-radius: 17px;
+}
+.control-center-list {
+  background: transparent;
+}
+.notification {
+  margin: 6px 3px;
+  padding: 10px;
+  background: #111a27;
+  border: 1px solid #303b4c;
+  border-radius: 12px;
+}
+.notification:hover {
+  background: #172233;
+  border-color: rgba(230, 0, 26, .65);
+}
+.notification-content { color: #e8edf5; }
+.summary { color: #fff; font-weight: 700; }
+.body { color: #aeb9c9; }
+.time { color: #8997aa; }
+.widget-title {
+  padding: 12px 10px;
+  color: #ff5267;
+  font-size: 13px;
+  font-weight: 700;
+}
+.widget-title > button {
+  padding: 5px 10px;
+  color: #e8edf5;
+  background: #202b3b;
+  border: 1px solid #39475a;
+  border-radius: 8px;
+}
+.widget-dnd {
+  padding: 9px 10px;
+  color: #cbd4e0;
+}
+.widget-dnd > switch:checked {
+  background: #9e0012;
+}
+button {
+  padding: 6px 10px;
+  color: #e8edf5;
+  background: #1a2433;
+  border: 1px solid #343b49;
+  border-radius: 8px;
+}
+button:hover {
+  background: #650d1a;
+  border-color: #e6001a;
+}
+.close-button {
+  color: #ff5267;
+  background: #1a2433;
+  border-radius: 8px;
+}

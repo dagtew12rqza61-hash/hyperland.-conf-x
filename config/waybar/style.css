@@ -1,17 +1,107 @@
-* { font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free"; font-size: 12px; min-height: 0; }
-window#waybar { background: transparent; color: #e8edf5; }
-#custom-brand, #custom-launcher, #custom-terminal, #custom-files, #custom-screenshot, #workspaces, #window, #clock, #network, #pulseaudio, #backlight, #battery, #tray, #custom-notifications, #custom-power { margin: 6px 3px; padding: 0 12px; border: 1px solid rgba(76,91,112,.42); border-radius: 11px; background: rgba(11,17,28,.94); }
-#custom-brand { min-width: 22px; color: #ff5267; font-size: 17px; background: rgba(158,0,18,.28); border-color: rgba(230,0,26,.52); }
-#custom-launcher { color: #fff; background: rgba(158,0,18,.82); border-color: #e6001a; font-size: 15px; padding: 0 15px; }
-#custom-terminal, #custom-files, #custom-screenshot, #custom-notifications, #custom-power { font-size: 15px; padding: 0 13px; }
-#custom-terminal:hover, #custom-files:hover, #custom-screenshot:hover, #custom-notifications:hover, #custom-power:hover, #custom-launcher:hover { color: #fff; background: rgba(230,0,26,.72); border-color: #ff5267; }
-#workspaces { padding: 0 5px; }
-#workspaces button { color: #8e9bad; padding: 0 9px; margin: 4px 2px; border-radius: 7px; transition: all 150ms ease; }
-#workspaces button.active { color: #fff; background: #9e0012; }
-#workspaces button:hover { color: #fff; background: rgba(230,0,26,.38); }
-#window { color: #9aa8ba; border-color: transparent; background: transparent; }
-#clock { color: #fff; font-weight: 700; border-color: rgba(230,0,26,.38); background: rgba(11,17,28,.96); padding: 0 17px; }
-#network, #pulseaudio, #backlight, #battery, #tray { color: #cbd4e0; }
-#custom-power { color: #ff5267; border-color: rgba(230,0,26,.45); background: rgba(88,8,20,.48); }
-#battery.warning { color: #ffb454; } #battery.critical { color: #ff1835; }
-tooltip { color: #e8edf5; background: #0b111c; border: 1px solid #9e0012; border-radius: 8px; }
+* {
+  font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free";
+  font-size: 12px;
+  min-height: 0;
+  border: none;
+}
+window#waybar {
+  background: transparent;
+  color: #e8edf5;
+}
+.modules-left, .modules-center, .modules-right {
+  margin: 5px 7px;
+}
+#custom-brand, #custom-launcher, #custom-terminal, #custom-files,
+#custom-screenshot, #workspaces, #window, #clock, #network,
+#pulseaudio, #backlight, #battery, #tray, #custom-notifications,
+#custom-power {
+  margin: 2px 3px;
+  padding: 0 12px;
+  border: 1px solid rgba(91, 106, 128, .34);
+  border-radius: 12px;
+  background: rgba(9, 14, 23, .94);
+  color: #cbd4e0;
+}
+#custom-brand {
+  min-width: 24px;
+  padding: 0 10px;
+  color: #ff5267;
+  font-size: 17px;
+  background: rgba(158, 0, 18, .22);
+  border-color: rgba(230, 0, 26, .48);
+}
+#custom-launcher {
+  padding: 0 16px;
+  color: #fff;
+  font-size: 15px;
+  background: linear-gradient(135deg, #b50922, #650d1a);
+  border-color: #e6001a;
+}
+#custom-terminal, #custom-files, #custom-screenshot,
+#custom-notifications, #custom-power {
+  padding: 0 14px;
+  font-size: 15px;
+}
+#custom-terminal:hover, #custom-files:hover, #custom-screenshot:hover,
+#custom-notifications:hover, #custom-power:hover, #custom-launcher:hover {
+  color: #fff;
+  background: #8f1025;
+  border-color: #ff5267;
+}
+#workspaces {
+  padding: 0 5px;
+  background: rgba(9, 14, 23, .88);
+}
+#workspaces button {
+  min-width: 24px;
+  margin: 5px 3px;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: #8491a4;
+  background: transparent;
+  transition: background 140ms ease, color 140ms ease;
+}
+#workspaces button.active {
+  color: #fff;
+  background: #9e0012;
+  box-shadow: inset 0 -2px #ff5267;
+}
+#workspaces button.occupied {
+  color: #d4dbe5;
+}
+#workspaces button:hover {
+  color: #fff;
+  background: rgba(230, 0, 26, .30);
+}
+#window {
+  min-width: 80px;
+  color: #9eabba;
+  border-color: transparent;
+  background: rgba(9, 14, 23, .48);
+}
+#clock {
+  padding: 0 18px;
+  color: #fff;
+  font-weight: 700;
+  border-color: rgba(230, 0, 26, .40);
+  background: rgba(9, 14, 23, .97);
+}
+#network, #pulseaudio, #backlight, #battery, #tray {
+  padding: 0 11px;
+}
+#network { color: #c5d5e8; }
+#pulseaudio { color: #e2d7dc; }
+#battery.warning { color: #ffbd66; border-color: rgba(255, 189, 102, .5); }
+#battery.critical { color: #ff5267; border-color: rgba(255, 82, 103, .7); }
+#custom-power {
+  color: #ff5267;
+  border-color: rgba(230, 0, 26, .5);
+  background: rgba(88, 8, 20, .48);
+}
+tooltip {
+  padding: 7px 10px;
+  color: #e8edf5;
+  background: #0b111c;
+  border: 1px solid #9e0012;
+  border-radius: 9px;
+}

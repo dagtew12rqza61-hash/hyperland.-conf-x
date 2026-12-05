@@ -1,8 +1,8 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 44,
-  "spacing": 6,
+  "height": 46,
+  "spacing": 7,
   "modules-left": [
     "custom/brand",
     "custom/launcher",
@@ -56,25 +56,31 @@
   "hyprland/workspaces": {
     "format": "{name}",
     "on-click": "activate",
+    "all-outputs": true,
+    "disable-scroll": true,
     "persistent-workspaces": {
       "*": 5
     }
   },
   "hyprland/window": {
-    "format": "{}",
-    "max-length": 32,
-    "separate-outputs": true
+    "format": "  {}",
+    "max-length": 38,
+    "separate-outputs": true,
+    "rewrite": {
+      "": "Desktop"
+    }
   },
   "clock": {
-    "format": "  {:%H:%M}     {:%d.%m.%Y}",
+    "format": "  {:%H:%M}",
+    "format-alt": "  {:%A, %d %B}",
     "tooltip": true,
-    "tooltip-format": "{:%A, %d %B %Y}"
+    "tooltip-format": "<b>{:%A, %d %B %Y}</b>"
   },
   "network": {
     "format-wifi": "  {essid}",
-    "format-ethernet": "󰈀  Подключено",
-    "format-disconnected": "󰖪  Нет сети",
-    "tooltip-format": "{ifname}: {ipaddr}"
+    "format-ethernet": "󰈀  LAN",
+    "format-disconnected": "󰖪  Offline",
+    "tooltip-format": "Network: {ifname}\\nIP: {ipaddr}\\nSignal: {signalStrength}%"
   },
   "pulseaudio": {
     "format": "{icon}  {volume}%",
@@ -86,17 +92,19 @@
         ""
       ]
     },
-    "on-click": "pavucontrol"
+    "on-click": "pavucontrol",
+    "tooltip-format": "Audio: {volume}%"
   },
   "backlight": {
-    "format": "󰃠  {percent}%"
+    "format": "󰃠  {percent}%",
+    "tooltip-format": "Brightness: {percent}%"
   },
   "battery": {
     "states": {
       "warning": 30,
       "critical": 15
     },
-    "format": "{icon}  {capacity}%",
+    "format": " {icon}  {capacity}%",
     "format-charging": "  {capacity}%",
     "format-icons": [
       "",
@@ -104,10 +112,12 @@
       "",
       "",
       ""
-    ]
+    ],
+    "tooltip-format": "Battery: {capacity}%"
   },
   "tray": {
-    "spacing": 8
+    "spacing": 9,
+    "icon-size": 16
   },
   "custom/notifications": {
     "format": "",
