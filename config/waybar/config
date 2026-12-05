@@ -14,7 +14,9 @@
     "hyprland/workspaces",
     "hyprland/window"
   ],
-  "modules-center": ["clock"],
+  "modules-center": [
+    "clock"
+  ],
   "modules-right": [
     "network",
     "pulseaudio",
@@ -27,8 +29,7 @@
   "custom/arch": {
     "format": "",
     "tooltip": true,
-    "tooltip-format": "Hypr Simple",
-    "on-click": "wofi --show drun"
+    "tooltip-format": "Arch Linux · Hypr Simple"
   },
   "custom/launcher": {
     "format": "󰍉",
@@ -64,12 +65,14 @@
     "format": "",
     "tooltip": true,
     "tooltip-format": "Выделить область и скопировать скриншот",
-    "on-click": "sh -c 'grim -g "$(slurp)" - | wl-copy'"
+    "on-click": "sh -c 'grim -g \"$(slurp)\" - | wl-copy'"
   },
   "hyprland/workspaces": {
     "format": "{name}",
     "on-click": "activate",
-    "persistent-workspaces": {"*": 5}
+    "persistent-workspaces": {
+      "*": 5
+    }
   },
   "hyprland/window": {
     "format": "{}",
@@ -90,7 +93,13 @@
   "pulseaudio": {
     "format": "{icon}  {volume}%",
     "format-muted": "󰝟  Muted",
-    "format-icons": {"default": ["", "", ""]},
+    "format-icons": {
+      "default": [
+        "",
+        "",
+        ""
+      ]
+    },
     "on-click": "pavucontrol"
   },
   "backlight": {
@@ -98,12 +107,23 @@
     "device": "intel_backlight"
   },
   "battery": {
-    "states": {"warning": 30, "critical": 15},
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
     "format": "{icon}  {capacity}%",
     "format-charging": "  {capacity}%",
-    "format-icons": ["", "", "", "", ""]
+    "format-icons": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ]
   },
-  "tray": {"spacing": 8},
+  "tray": {
+    "spacing": 8
+  },
   "custom/notifications": {
     "format": "",
     "tooltip": true,
