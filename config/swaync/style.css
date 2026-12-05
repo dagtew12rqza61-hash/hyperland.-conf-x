@@ -1,0 +1,4 @@
+* { font-family: "JetBrainsMono Nerd Font"; font-size: 13px; }
+.control-center { background: rgba(11, 17, 28, 0.97); border: 2px solid #e6001a; border-radius: 12px; color: #e8edf5; }
+.notification { background: #171f2d; border: 1px solid #343b49; border-radius: 10px; margin: 6px; }
+.widget-title, .widget-dnd { color: #ff5267; padding: 10px; }
