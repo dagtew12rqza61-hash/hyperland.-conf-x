@@ -1,56 +1,65 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-CONFIG_DIR="${HOME}/.config"
-STAMP="$(date +%Y%m%d-%H%M%S)"
-BACKUP="${HOME}/.local/share/hypr-simple-backup/${STAMP}"
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+CONFIG_DIR="$HOME/.config"
+STAMP="$(date +%Y%m%d-%H%M%S-%N)"
+BACKUP="$HOME/.local/share/hypr-simple-backup/$STAMP"
+WALL_DIR="$HOME/.local/share/backgrounds"
+ICON_DIR="$HOME/.local/share/icons/hypr-simple"
 DRY_RUN=0
 SKIP_PACKAGES=0
 YES=0
-usage() { printf '%s\n' 'Usage: ./install.sh [--dry-run] [--skip-packages] [--yes] [--help]'; }
+usage() { printf "%s\n" "Usage: ./install.sh [--dry-run] [--skip-packages] [--yes] [--help]"; }
 while (($#)); do
   case "$1" in
     --dry-run) DRY_RUN=1 ;;
     --skip-packages) SKIP_PACKAGES=1 ;;
     --yes) YES=1 ;;
     --help) usage; exit 0 ;;
-    *) printf 'Unknown option: %s\n' "$1" >&2; usage; exit 2 ;;
+    *) printf "Unknown option: %s\n" "$1" >&2; usage; exit 2 ;;
   esac
   shift
 done
-if [[ $EUID -eq 0 ]]; then echo "Run as your normal user, not with sudo." >&2; exit 1; fi
+[[ $EUID -ne 0 ]] || { echo "Run as your normal user, not with sudo." >&2; exit 1; }
 command -v pacman >/dev/null 2>&1 || { echo "Arch Linux or an Arch-based system with pacman is required." >&2; exit 1; }
-PACKAGES=(hyprland waybar wofi kitty thunar swaync hyprlock hypridle hyprpaper xdg-desktop-portal xdg-desktop-portal-hyprland polkit-gnome network-manager-applet pavucontrol wireplumber pipewire pipewire-pulse brightnessctl playerctl grim slurp wl-clipboard ttf-jetbrains-mono-nerd ttf-font-awesome)
+PACKAGES=(hyprland waybar wofi kitty thunar swaync hyprlock hypridle hyprpaper xdg-desktop-portal xdg-desktop-portal-hyprland polkit-gnome network-manager-applet pavucontrol wireplumber pipewire pipewire-pulse brightnessctl playerctl grim slurp wl-clipboard librsvg ttf-jetbrains-mono-nerd ttf-font-awesome)
 if [[ $SKIP_PACKAGES -eq 0 ]]; then
   if [[ $YES -eq 0 && $DRY_RUN -eq 0 ]]; then
-    printf 'Packages to install:\n'; printf '  %s\n' "${PACKAGES[@]}"
+    printf "Packages to install:\n"; printf "  %s\n" "${PACKAGES[@]}"
     read -r -p "Continue? [y/N] " answer
     [[ "$answer" =~ ^([yY]|[yY][eE][sS])$ ]] || { echo "Cancelled."; exit 0; }
   fi
-  if [[ $DRY_RUN -eq 1 ]]; then printf '[dry-run] sudo pacman -S --needed %s\n' "${PACKAGES[*]}"; else sudo pacman -S --needed "${PACKAGES[@]}"; fi
+  if [[ $DRY_RUN -eq 1 ]]; then printf "[dry-run] sudo pacman -S --needed %s\n" "${PACKAGES[*]}"; else sudo pacman -S --needed "${PACKAGES[@]}"; fi
 fi
-install_file() {
-  local source="$1" target="$2" rel mode
-  rel="${target#"$CONFIG_DIR"/}"
-  if [[ -e "$target" ]]; then
-    if [[ $DRY_RUN -eq 1 ]]; then printf '[dry-run] backup %s\n' "$target"; else mkdir -p "$BACKUP/$(dirname "$rel")"; cp -a "$target" "$BACKUP/$rel"; fi
-  fi
-  if [[ $DRY_RUN -eq 1 ]]; then printf '[dry-run] install %s -> %s\n' "$source" "$target"; else mkdir -p "$(dirname "$target")"; mode=0644; [[ "$source" == *.sh ]] && mode=0755; install -m "$mode" "$source" "$target"; fi
+backup_if_needed() {
+  local src="$1" dst="$2" rel="$3"
+  [[ -e "$dst" ]] || return 0
+  if [[ -f "$dst" && -f "$src" ]] && cmp -s "$src" "$dst"; then return 1; fi
+  if [[ $DRY_RUN -eq 1 ]]; then printf "[dry-run] backup %s\n" "$dst"; else mkdir -p "$BACKUP/$(dirname "$rel")"; cp -a "$dst" "$BACKUP/$rel"; fi
+  return 0
 }
-while IFS= read -r -d '' source; do
-  relative="${source#"$REPO_DIR/config/"}"
-  install_file "$source" "$CONFIG_DIR/$relative"
-done < <(find "$REPO_DIR/config" -type f -print0 | sort -z)
-if [[ $DRY_RUN -eq 1 ]]; then
-  printf '[dry-run] install wallpaper and custom icon set\n'
-else
-  install -d "$HOME/.local/share/backgrounds" "$HOME/.local/share/icons/hypr-simple"
-  install -m 0644 "$REPO_DIR/assets/wallpaper.svg" "$HOME/.local/share/backgrounds/hypr-simple.svg"
-  cp -a "$REPO_DIR/assets/icons/." "$HOME/.local/share/icons/hypr-simple/"
-  echo "Installation complete."
-  echo "Backup: $BACKUP"
-  echo "Wallpaper: $HOME/.local/share/backgrounds/hypr-simple.svg"
-  echo "Custom icons: $HOME/.local/share/icons/hypr-simple/"
-  echo "Log out and select Hyprland in your display manager, or start it with: Hyprland"
-fi
-if [[ $DRY_RUN -eq 1 ]]; then echo "Dry run complete. No changes were made."; fi
+install_config() {
+  local src="$1" dst="$2" rel mode
+  rel="${dst#"$CONFIG_DIR"/}"
+  if backup_if_needed "$src" "$dst" "$rel"; then
+    if [[ $DRY_RUN -eq 1 ]]; then printf "[dry-run] install %s -> %s\n" "$src" "$dst"; else mkdir -p "$(dirname "$dst")"; mode=0644; [[ "$src" == *.sh ]] && mode=0755; install -m "$mode" "$src" "$dst"; fi
+  else printf "[skip] unchanged %s\n "$dst"; fi
+}
+while IFS= read -r -d "" src; do
+  rel="${src#"$ROOT/config/"}"
+  install_config "$src" "$CONFIG_DIR/$rel"
+done < <(find "$ROOT/config" -type f -print0 | sort -z)
+if [[ $DRY_RUN -eq 1 ]]; then printf "[dry-run] render wallpaper, back up prior assets and remove obsolete project helper\n"; exit 0; fi
+command -v rsvg-convert >/dev/null 2>&1 || { echo "rsvg-convert is missing; install librsvg." >&2; exit 1; }
+mkdir -p "$WALL_DIR" "$ICON_DIR"
+if [[ -e "$WALL_DIR/hypr-simple.png" ]]; then mkdir -p "$BACKUP/backgrounds"; cp -a "$WALL_DIR/hypr-simple.png" "$BACKUP/backgrounds/"; fi
+rsvg-convert -w 1920 -h 1080 "$ROOT/assets/wallpaper.svg" -o "$WALL_DIR/hypr-simple.png.tmp"
+mv "$WALL_DIR/hypr-simple.png.tmp" "$WALL_DIR/hypr-simple.png"
+if [[ -e "$ICON_DIR" ]]; then mkdir -p "$BACKUP/icons"; cp -a "$ICON_DIR" "$BACKUP/icons/"; fi
+cp -a "$ROOT/assets/icons/." "$ICON_DIR/"
+if [[ -f "$CONFIG_DIR/hypr/set-wallpaper.sh" ]]; then mkdir -p "$BACKUP/hypr"; cp -a "$CONFIG_DIR/hypr/set-wallpaper.sh" "$BACKUP/hypr/"; rm -f "$CONFIG_DIR/hypr/set-wallpaper.sh"; fi
+echo "Installation complete."
+echo "Backup: $BACKUP"
+echo "Wallpaper: $WALL_DIR/hypr-simple.png"
+echo "Icons: $ICON_DIR"
+echo "Log out and select Hyprland, or start it with: Hyprland"
