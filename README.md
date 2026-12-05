@@ -6,7 +6,7 @@ A clean, lightweight Hyprland desktop for Arch Linux and Arch-based distribution
 
 ## Preview
 
-![HYPR SIMPLE desktop preview](assets/preview.png)
+![HYPR SIMPLE desktop preview](assets/preview.svg)
 
 ## Features
 
