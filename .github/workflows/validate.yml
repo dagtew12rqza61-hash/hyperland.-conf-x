@@ -1,0 +1,30 @@
+name: Validate
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shell-and-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install validators
+        run: sudo apt-get update && sudo apt-get install -y python3
+      - name: Validate shell scripts
+        run: |
+          bash -n install.sh
+          bash -n scripts/*.sh
+          find config -type f -name '*.sh' -print0 | xargs -0 -r -n1 bash -n
+      - name: Validate JSON
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          files = list(pathlib.Path("config").rglob("*.json")) + [pathlib.Path("config/waybar/config")]
+          for path in files:
+              json.loads(path.read_text(encoding="utf-8"))
+              print("OK", path)
+          PY
+      - name: Smoke test
+        run: bash tests/smoke.sh

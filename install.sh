@@ -10,7 +10,10 @@ DRY_RUN=0
 SKIP_PACKAGES=0
 YES=0
 LANGUAGE=auto
-usage() { printf "%s\n" "Usage: ./install.sh [--lang auto|ru|uk|en] [--dry-run] [--skip-packages] [--yes] [--help]"; }
+TMP_FILES=()
+usage() { printf '%s\n' "Usage: ./install.sh [--lang auto|ru|uk|en] [--dry-run] [--skip-packages] [--yes] [--help]"; }
+cleanup() { local f; for f in "${TMP_FILES[@]}"; do [[ -n "$f" ]] && rm -f -- "$f"; done; }
+trap cleanup EXIT
 while (($#)); do
   case "$1" in
     --dry-run) DRY_RUN=1 ;;
@@ -24,6 +27,15 @@ while (($#)); do
 done
 [[ $EUID -ne 0 ]] || { echo "Run as your normal user, not with sudo." >&2; exit 1; }
 command -v pacman >/dev/null 2>&1 || { echo "Arch Linux or an Arch-based system with pacman is required." >&2; exit 1; }
+[[ -d "$ROOT/config" && -d "$ROOT/assets/icons" && -f "$ROOT/assets/wallpaper.svg" && -f "$ROOT/scripts/set-language.sh" ]] || { echo "Project files are incomplete. Re-clone the repository." >&2; exit 1; }
+bash -n "$ROOT/scripts/set-language.sh"
+while IFS= read -r -d "" file; do bash -n "$file"; done < <(find "$ROOT/config" -type f -name '*.sh' -print0)
+if command -v python3 >/dev/null 2>&1; then
+  while IFS= read -r -d "" file; do python3 -m json.tool "$file" >/dev/null || { echo "Invalid JSON: $file" >&2; exit 1; }; done < <(find "$ROOT/config" -type f -name '*.json' -print0)
+elif [[ $SKIP_PACKAGES -eq 1 && $DRY_RUN -eq 0 ]]; then
+  echo "python3 is required with --skip-packages." >&2
+  exit 1
+fi
 PACKAGES=(hyprland waybar wofi kitty thunar swaync hyprlock hypridle hyprpaper xdg-desktop-portal xdg-desktop-portal-hyprland polkit-gnome network-manager-applet pavucontrol wireplumber pipewire pipewire-pulse brightnessctl playerctl grim slurp wl-clipboard python librsvg ttf-jetbrains-mono-nerd ttf-font-awesome)
 if [[ $SKIP_PACKAGES -eq 0 ]]; then
   if [[ $YES -eq 0 && $DRY_RUN -eq 0 ]]; then
@@ -33,40 +45,64 @@ if [[ $SKIP_PACKAGES -eq 0 ]]; then
   fi
   if [[ $DRY_RUN -eq 1 ]]; then printf "[dry-run] sudo pacman -S --needed %s\n" "${PACKAGES[*]}"; else sudo pacman -S --needed "${PACKAGES[@]}"; fi
 fi
+if [[ $DRY_RUN -eq 1 ]]; then
+  printf "[dry-run] validated shell and JSON files; would back up existing configs and install assets.\n"
+  exit 0
+fi
+for cmd in python3 rsvg-convert; do command -v "$cmd" >/dev/null 2>&1 || { printf "Required command is missing: %s\n" "$cmd" >&2; exit 1; }; done
 backup_if_needed() {
   local src="$1" dst="$2" rel="$3"
-  [[ -e "$dst" ]] || return 0
-  if [[ -f "$dst" && -f "$src" ]] && cmp -s "$src" "$dst"; then return 1; fi
-  if [[ $DRY_RUN -eq 1 ]]; then printf "[dry-run] backup %s\n" "$dst"; else mkdir -p "$BACKUP/$(dirname "$rel")"; cp -a "$dst" "$BACKUP/$rel"; fi
+  [[ -e "$dst" || -L "$dst" ]] || return 0
+  if [[ -f "$dst" && -f "$src" && ! -L "$dst" ]] && cmp -s "$src" "$dst"; then return 1; fi
+  mkdir -p "$BACKUP/$(dirname "$rel")"
+  cp -a -- "$dst" "$BACKUP/$rel"
   return 0
 }
 install_config() {
-  local src="$1" dst="$2" rel mode
+  local src="$1" dst="$2" rel mode tmp
   rel="${dst#"$CONFIG_DIR"/}"
   if backup_if_needed "$src" "$dst" "$rel"; then
-    if [[ $DRY_RUN -eq 1 ]]; then printf "[dry-run] install %s -> %s\n" "$src" "$dst"; else mkdir -p "$(dirname "$dst")"; mode=0644; [[ "$src" == *.sh ]] && mode=0755; install -m "$mode" "$src" "$dst"; fi
-  else printf "[skip] unchanged %s\n" "$dst"; fi
+    mkdir -p "$(dirname "$dst")"
+    mode=0644
+    [[ "$src" == *.sh ]] && mode=0755
+    tmp="$(mktemp "$(dirname "$dst")/.hypr-simple.XXXXXX")"
+    TMP_FILES+=("$tmp")
+    install -m "$mode" "$src" "$tmp"
+    mv -f -- "$tmp" "$dst"
+  else
+    printf "[skip] unchanged %s\n" "$dst"
+  fi
 }
 while IFS= read -r -d "" src; do
   rel="${src#"$ROOT/config/"}"
   install_config "$src" "$CONFIG_DIR/$rel"
 done < <(find "$ROOT/config" -type f -print0 | sort -z)
-if [[ $DRY_RUN -eq 1 ]]; then printf "[dry-run] render wallpaper, back up prior assets and remove obsolete project helper\n"; exit 0; fi
-command -v rsvg-convert >/dev/null 2>&1 || { echo "rsvg-convert is missing; install librsvg." >&2; exit 1; }
-mkdir -p "$WALL_DIR"
-if [[ -e "$WALL_DIR/hypr-simple.png" ]]; then mkdir -p "$BACKUP/backgrounds"; cp -a "$WALL_DIR/hypr-simple.png" "$BACKUP/backgrounds/"; fi
-rsvg-convert -w 1920 -h 1080 "$ROOT/assets/wallpaper.svg" -o "$WALL_DIR/hypr-simple.png.tmp"
-mv "$WALL_DIR/hypr-simple.png.tmp" "$WALL_DIR/hypr-simple.png"
-if [[ -e "$ICON_DIR" ]]; then mkdir -p "$BACKUP/icons"; cp -a "$ICON_DIR" "$BACKUP/icons/"; rm -rf "$ICON_DIR"; fi
-mkdir -p "$ICON_DIR"
-cp -a "$ROOT/assets/icons/." "$ICON_DIR/"
+mkdir -p "$WALL_DIR" "$(dirname "$ICON_DIR")" "$HOME/.local/bin"
+wall_tmp="$(mktemp "$WALL_DIR/.hypr-simple.XXXXXX.png")"
+TMP_FILES+=("$wall_tmp")
+rsvg-convert -w 1920 -h 1080 "$ROOT/assets/wallpaper.svg" -o "$wall_tmp"
+if [[ -e "$WALL_DIR/hypr-simple.png" || -L "$WALL_DIR/hypr-simple.png" ]]; then
+  mkdir -p "$BACKUP/backgrounds"
+  cp -a -- "$WALL_DIR/hypr-simple.png" "$BACKUP/backgrounds/"
+fi
+mv -f -- "$wall_tmp" "$WALL_DIR/hypr-simple.png"
+icon_stage="$ICON_DIR.new.$$"
+rm -rf -- "$icon_stage"
+mkdir -p "$icon_stage"
+cp -a "$ROOT/assets/icons/." "$icon_stage/"
+if [[ -e "$ICON_DIR" || -L "$ICON_DIR" ]]; then
+  mkdir -p "$BACKUP/icons"
+  cp -a -- "$ICON_DIR" "$BACKUP/icons/"
+fi
+mv -Tf -- "$icon_stage" "$ICON_DIR"
 if [[ -f "$WALL_DIR/hypr-simple.svg" ]]; then mkdir -p "$BACKUP/backgrounds"; cp -a "$WALL_DIR/hypr-simple.svg" "$BACKUP/backgrounds/"; rm -f "$WALL_DIR/hypr-simple.svg"; fi
 if [[ -f "$CONFIG_DIR/hypr/set-wallpaper.sh" ]]; then mkdir -p "$BACKUP/hypr"; cp -a "$CONFIG_DIR/hypr/set-wallpaper.sh" "$BACKUP/hypr/"; rm -f "$CONFIG_DIR/hypr/set-wallpaper.sh"; fi
-mkdir -p "$HOME/.local/bin"
 install -m 0755 "$ROOT/scripts/set-language.sh" "$HOME/.local/bin/hypr-simple-set-language"
+install -m 0755 "$ROOT/scripts/doctor.sh" "$HOME/.local/bin/hypr-simple-doctor"
 "$HOME/.local/bin/hypr-simple-set-language" "$LANGUAGE" "$CONFIG_DIR"
 echo "Installation complete."
 echo "Backup: $BACKUP"
 echo "Wallpaper: $WALL_DIR/hypr-simple.png"
 echo "Icons: $ICON_DIR"
+echo "Diagnostics: hypr-simple-doctor"
 echo "Log out and select Hyprland, or start it with: Hyprland"
