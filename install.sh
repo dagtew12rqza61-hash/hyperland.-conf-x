@@ -11,8 +11,9 @@ SKIP_PACKAGES=0
 YES=0
 LANGUAGE=auto
 TMP_FILES=()
+STAGE_DIRS=()
 usage() { printf '%s\n' "Usage: ./install.sh [--lang auto|ru|uk|en] [--dry-run] [--skip-packages] [--yes] [--help]"; }
-cleanup() { local f; for f in "${TMP_FILES[@]}"; do [[ -n "$f" ]] && rm -f -- "$f"; done; }
+cleanup() { local f; for f in "${TMP_FILES[@]}"; do [[ -n "$f" ]] && rm -f -- "$f"; done; for f in "${STAGE_DIRS[@]}"; do [[ -n "$f" ]] && rm -rf -- "$f"; done; }
 trap cleanup EXIT
 while (($#)); do
   case "$1" in
@@ -86,15 +87,24 @@ if [[ -e "$WALL_DIR/hypr-simple.png" || -L "$WALL_DIR/hypr-simple.png" ]]; then
   cp -a -- "$WALL_DIR/hypr-simple.png" "$BACKUP/backgrounds/"
 fi
 mv -f -- "$wall_tmp" "$WALL_DIR/hypr-simple.png"
-icon_stage="$ICON_DIR.new.$$"
-rm -rf -- "$icon_stage"
+icon_stage="$ICON_DIR.new.$"
+icon_old="$ICON_DIR.old.$"
+STAGE_DIRS+=("$icon_stage" "$icon_old")
 mkdir -p "$icon_stage"
 cp -a "$ROOT/assets/icons/." "$icon_stage/"
 if [[ -e "$ICON_DIR" || -L "$ICON_DIR" ]]; then
   mkdir -p "$BACKUP/icons"
   cp -a -- "$ICON_DIR" "$BACKUP/icons/"
+  mv -- "$ICON_DIR" "$icon_old"
+  if ! mv -T -- "$icon_stage" "$ICON_DIR"; then
+    mv -- "$icon_old" "$ICON_DIR"
+    echo "Icon deployment failed; previous icons restored." >&2
+    exit 1
+  fi
+  rm -rf -- "$icon_old"
+else
+  mv -T -- "$icon_stage" "$ICON_DIR"
 fi
-mv -Tf -- "$icon_stage" "$ICON_DIR"
 if [[ -f "$WALL_DIR/hypr-simple.svg" ]]; then mkdir -p "$BACKUP/backgrounds"; cp -a "$WALL_DIR/hypr-simple.svg" "$BACKUP/backgrounds/"; rm -f "$WALL_DIR/hypr-simple.svg"; fi
 if [[ -f "$CONFIG_DIR/hypr/set-wallpaper.sh" ]]; then mkdir -p "$BACKUP/hypr"; cp -a "$CONFIG_DIR/hypr/set-wallpaper.sh" "$BACKUP/hypr/"; rm -f "$CONFIG_DIR/hypr/set-wallpaper.sh"; fi
 install -m 0755 "$ROOT/scripts/set-language.sh" "$HOME/.local/bin/hypr-simple-set-language"
