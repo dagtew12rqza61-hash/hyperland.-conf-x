@@ -24,7 +24,7 @@ while (($#)); do
 done
 [[ $EUID -ne 0 ]] || { echo "Run as your normal user, not with sudo." >&2; exit 1; }
 command -v pacman >/dev/null 2>&1 || { echo "Arch Linux or an Arch-based system with pacman is required." >&2; exit 1; }
-PACKAGES=(hyprland waybar wofi kitty thunar swaync hyprlock hypridle hyprpaper xdg-desktop-portal xdg-desktop-portal-hyprland polkit-gnome network-manager-applet pavucontrol wireplumber pipewire pipewire-pulse brightnessctl playerctl grim slurp wl-clipboard librsvg ttf-jetbrains-mono-nerd ttf-font-awesome)
+PACKAGES=(hyprland waybar wofi kitty thunar swaync hyprlock hypridle hyprpaper xdg-desktop-portal xdg-desktop-portal-hyprland polkit-gnome network-manager-applet pavucontrol wireplumber pipewire pipewire-pulse brightnessctl playerctl grim slurp wl-clipboard python librsvg ttf-jetbrains-mono-nerd ttf-font-awesome)
 if [[ $SKIP_PACKAGES -eq 0 ]]; then
   if [[ $YES -eq 0 && $DRY_RUN -eq 0 ]]; then
     printf "Packages to install:\n"; printf "  %s\n" "${PACKAGES[@]}"
