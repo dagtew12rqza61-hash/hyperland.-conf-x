@@ -9,12 +9,14 @@ ICON_DIR="$HOME/.local/share/icons/hypr-simple"
 DRY_RUN=0
 SKIP_PACKAGES=0
 YES=0
-usage() { printf "%s\n" "Usage: ./install.sh [--dry-run] [--skip-packages] [--yes] [--help]"; }
+LANGUAGE=auto
+usage() { printf "%s\n" "Usage: ./install.sh [--lang auto|ru|uk|en] [--dry-run] [--skip-packages] [--yes] [--help]"; }
 while (($#)); do
   case "$1" in
     --dry-run) DRY_RUN=1 ;;
     --skip-packages) SKIP_PACKAGES=1 ;;
     --yes) YES=1 ;;
+    --lang) shift; [[ $# -gt 0 ]] || { echo "Missing language: ru, uk, en or auto." >&2; exit 2; }; LANGUAGE="$1"; [[ "$LANGUAGE" =~ ^(auto|ru|uk|en)$ ]] || { echo "Unsupported language: $LANGUAGE" >&2; exit 2; } ;;
     --help) usage; exit 0 ;;
     *) printf "Unknown option: %s\n" "$1" >&2; usage; exit 2 ;;
   esac
@@ -60,6 +62,9 @@ mkdir -p "$ICON_DIR"
 cp -a "$ROOT/assets/icons/." "$ICON_DIR/"
 if [[ -f "$WALL_DIR/hypr-simple.svg" ]]; then mkdir -p "$BACKUP/backgrounds"; cp -a "$WALL_DIR/hypr-simple.svg" "$BACKUP/backgrounds/"; rm -f "$WALL_DIR/hypr-simple.svg"; fi
 if [[ -f "$CONFIG_DIR/hypr/set-wallpaper.sh" ]]; then mkdir -p "$BACKUP/hypr"; cp -a "$CONFIG_DIR/hypr/set-wallpaper.sh" "$BACKUP/hypr/"; rm -f "$CONFIG_DIR/hypr/set-wallpaper.sh"; fi
+mkdir -p "$HOME/.local/bin"
+install -m 0755 "$ROOT/scripts/set-language.sh" "$HOME/.local/bin/hypr-simple-set-language"
+"$HOME/.local/bin/hypr-simple-set-language" "$LANGUAGE" "$CONFIG_DIR"
 echo "Installation complete."
 echo "Backup: $BACKUP"
 echo "Wallpaper: $WALL_DIR/hypr-simple.png"
