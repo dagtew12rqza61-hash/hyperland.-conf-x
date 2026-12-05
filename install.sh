@@ -128,8 +128,27 @@ else
   track_target "$ICON_DIR" "$BACKUP/icons/$(basename "$ICON_DIR")"
   mv -T -- "$icon_stage" "$ICON_DIR"
 fi
-if [[ -f "$WALL_DIR/hypr-simple.svg" ]]; then mkdir -p "$BACKUP/backgrounds"; cp -a "$WALL_DIR/hypr-simple.svg" "$BACKUP/backgrounds/"; rm -f "$WALL_DIR/hypr-simple.svg"; fi
-if [[ -f "$CONFIG_DIR/hypr/set-wallpaper.sh" ]]; then mkdir -p "$BACKUP/hypr"; cp -a "$CONFIG_DIR/hypr/set-wallpaper.sh" "$BACKUP/hypr/"; rm -f "$CONFIG_DIR/hypr/set-wallpaper.sh"; fi
+if [[ -f "$WALL_DIR/hypr-simple.svg" ]]; then
+  mkdir -p "$BACKUP/backgrounds"
+  cp -a "$WALL_DIR/hypr-simple.svg" "$BACKUP/backgrounds/"
+  track_target "$WALL_DIR/hypr-simple.svg" "$BACKUP/backgrounds/hypr-simple.svg"
+  rm -f "$WALL_DIR/hypr-simple.svg"
+fi
+if [[ -f "$CONFIG_DIR/hypr/set-wallpaper.sh" ]]; then
+  mkdir -p "$BACKUP/hypr"
+  cp -a "$CONFIG_DIR/hypr/set-wallpaper.sh" "$BACKUP/hypr/"
+  track_target "$CONFIG_DIR/hypr/set-wallpaper.sh" "$BACKUP/hypr/set-wallpaper.sh"
+  rm -f "$CONFIG_DIR/hypr/set-wallpaper.sh"
+fi
+mkdir -p "$BACKUP/bin" "$BACKUP/state"
+for helper in hypr-simple-set-language hypr-simple-doctor; do
+  target="$HOME/.local/bin/$helper"
+  if [[ -e "$target" || -L "$target" ]]; then cp -a -- "$target" "$BACKUP/bin/$helper"; fi
+  track_target "$target" "$BACKUP/bin/$helper"
+done
+lang_state="$HOME/.config/hypr-simple/language"
+if [[ -e "$lang_state" || -L "$lang_state" ]]; then cp -a -- "$lang_state" "$BACKUP/state/language"; fi
+track_target "$lang_state" "$BACKUP/state/language"
 install -m 0755 "$ROOT/scripts/set-language.sh" "$HOME/.local/bin/hypr-simple-set-language"
 install -m 0755 "$ROOT/scripts/doctor.sh" "$HOME/.local/bin/hypr-simple-doctor"
 "$HOME/.local/bin/hypr-simple-set-language" "$LANGUAGE" "$CONFIG_DIR"
