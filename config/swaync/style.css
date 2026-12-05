@@ -1,4 +1,7 @@
-* { font-family: "JetBrainsMono Nerd Font"; font-size: 13px; }
-.control-center { background: rgba(11, 17, 28, 0.97); border: 2px solid #e6001a; border-radius: 12px; color: #e8edf5; }
-.notification { background: #171f2d; border: 1px solid #343b49; border-radius: 10px; margin: 6px; }
-.widget-title, .widget-dnd { color: #ff5267; padding: 10px; }
+* { font-family: "JetBrainsMono Nerd Font"; font-size: 12px; }
+.control-center { background: rgba(8,12,20,.97); border: 1px solid rgba(255,82,103,.65); border-radius: 16px; color: #e8edf5; padding: 8px; }
+.notification { background: #121a27; border: 1px solid #303b4c; border-radius: 12px; margin: 6px; padding: 8px; }
+.notification-content { color: #e8edf5; } .summary { color: #fff; font-weight: bold; } .body { color: #aeb9c9; }
+.widget-title { color: #ff5267; padding: 12px; font-weight: bold; } .widget-dnd { color: #cbd4e0; padding: 8px 12px; }
+button { background: #1a2433; color: #e8edf5; border: 1px solid #343b49; border-radius: 8px; }
+button:hover { background: #650d1a; }

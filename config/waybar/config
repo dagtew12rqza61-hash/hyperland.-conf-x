@@ -1,15 +1,13 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 40,
-  "spacing": 5,
+  "height": 44,
+  "spacing": 6,
   "modules-left": [
-    "custom/arch",
+    "custom/brand",
     "custom/launcher",
     "custom/terminal",
     "custom/files",
-    "custom/browser",
-    "custom/settings",
     "custom/screenshot",
     "hyprland/workspaces",
     "hyprland/window"
@@ -26,45 +24,33 @@
     "custom/notifications",
     "custom/power"
   ],
-  "custom/arch": {
-    "format": "",
+  "custom/brand": {
+    "format": "◆",
     "tooltip": true,
-    "tooltip-format": "Arch Linux · Hypr Simple"
+    "tooltip-format": "HYPR SIMPLE · RED GRAPHITE"
   },
   "custom/launcher": {
     "format": "󰍉",
     "tooltip": true,
-    "tooltip-format": "Открыть меню приложений",
+    "tooltip-format": "Приложения",
     "on-click": "wofi --show drun"
   },
   "custom/terminal": {
     "format": "",
     "tooltip": true,
-    "tooltip-format": "Открыть терминал",
+    "tooltip-format": "Терминал",
     "on-click": "kitty"
   },
   "custom/files": {
     "format": "",
     "tooltip": true,
-    "tooltip-format": "Открыть файловый менеджер",
+    "tooltip-format": "Файлы",
     "on-click": "thunar"
-  },
-  "custom/browser": {
-    "format": "",
-    "tooltip": true,
-    "tooltip-format": "Открыть браузер",
-    "on-click": "xdg-open about:blank"
-  },
-  "custom/settings": {
-    "format": "",
-    "tooltip": true,
-    "tooltip-format": "Настройки оформления",
-    "on-click": "nwg-look"
   },
   "custom/screenshot": {
     "format": "",
     "tooltip": true,
-    "tooltip-format": "Выделить область и скопировать скриншот",
+    "tooltip-format": "Снимок области в буфер обмена",
     "on-click": "sh -c 'grim -g \"$(slurp)\" - | wl-copy'"
   },
   "hyprland/workspaces": {
@@ -76,23 +62,23 @@
   },
   "hyprland/window": {
     "format": "{}",
-    "max-length": 38,
+    "max-length": 32,
     "separate-outputs": true
   },
   "clock": {
-    "format": "  {:%a %d %b}    {:%H:%M}",
+    "format": "  {:%H:%M}     {:%d.%m.%Y}",
     "tooltip": true,
     "tooltip-format": "{:%A, %d %B %Y}"
   },
   "network": {
     "format-wifi": "  {essid}",
-    "format-ethernet": "󰈀  Connected",
-    "format-disconnected": "󰖪  Offline",
+    "format-ethernet": "󰈀  Подключено",
+    "format-disconnected": "󰖪  Нет сети",
     "tooltip-format": "{ifname}: {ipaddr}"
   },
   "pulseaudio": {
     "format": "{icon}  {volume}%",
-    "format-muted": "󰝟  Muted",
+    "format-muted": "󰝟  Выкл.",
     "format-icons": {
       "default": [
         "",
@@ -103,8 +89,7 @@
     "on-click": "pavucontrol"
   },
   "backlight": {
-    "format": "󰃠  {percent}%",
-    "device": "intel_backlight"
+    "format": "󰃠  {percent}%"
   },
   "battery": {
     "states": {
@@ -127,13 +112,13 @@
   "custom/notifications": {
     "format": "",
     "tooltip": true,
-    "tooltip-format": "Центр уведомлений",
+    "tooltip-format": "Уведомления",
     "on-click": "swaync-client -t"
   },
   "custom/power": {
     "format": "",
     "tooltip": true,
-    "tooltip-format": "Выключение и завершение сеанса",
+    "tooltip-format": "Питание и выход",
     "on-click": "bash ~/.config/hypr/power-menu.sh"
   }
 }

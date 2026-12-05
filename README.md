@@ -1,32 +1,39 @@
-# Hypr Simple Environment
+# HYPR SIMPLE — RED GRAPHITE
 
-A clean, lightweight desktop-style setup for **Arch Linux and Arch-based systems** using the stable Hyprland package from the official repositories.
+A clean, cohesive Hyprland desktop for Arch Linux. Original visual identity, restrained red accents, graphite surfaces and only practical desktop components. No imported dotfiles or bundled third-party themes.
 
-## Included
+## Design
 
-- Hyprland compositor with red / graphite theme
-- Waybar panel with clickable icon buttons: app menu, terminal, files, browser, appearance settings, screenshot, notifications and power; plus workspaces, clock, network, audio, brightness, battery and tray
-- Wofi application launcher
-- SwayNotificationCenter notification center and a Wofi power menu
-- Hyprlock lock screen and Hypridle idle management
-- Hyprpaper wallpaper daemon
-- Kitty terminal and Thunar file manager
-- Screenshot, clipboard, brightness and media key bindings
-- US/RU layouts with Alt+Shift switching
+- Original dark graphite wallpaper and matching desktop palette
+- Custom HYPR SIMPLE mark and a small matching SVG icon set
+- Compact Waybar with launcher, terminal, files, screenshot, workspaces, clock, system tray and status controls
+- Matching Wofi launcher and SwayNotificationCenter
+- Smooth Hyprland borders, blur and restrained animations
+- US/RU keyboard layouts with Alt+Shift switching
+- Wallpaper is installed locally and applied automatically by Hyprpaper
 
 ## Install
 
-Run as your normal user, not as root:
+Run as your normal user, not with sudo:
 
 ```bash
 git clone https://github.com/dagtew12rqza61-hash/hyperland.-conf-x.git
 cd hyperland.-conf-x
+chmod +x install.sh
 ./install.sh
 ```
 
-Preview first: `./install.sh --dry-run`
+Preview without changing the system:
 
-Install config files only: `./install.sh --skip-packages`
+```bash
+./install.sh --dry-run
+```
+
+Install only configuration, wallpaper and icons:
+
+```bash
+./install.sh --skip-packages
+```
 
 ## Shortcuts
 
@@ -34,23 +41,25 @@ Install config files only: `./install.sh --skip-packages`
 |---|---|
 | Super + Enter | Terminal |
 | Super + E | File manager |
-| Super + D | App launcher |
+| Super + D | Application launcher |
 | Super + Q | Close window |
 | Super + V | Toggle floating |
 | Super + F | Fullscreen |
 | Super + L | Lock screen |
 | Super + Shift + S | Screenshot area to clipboard |
-| Super + B | Notification center |\n| Super + Shift + E | Power menu |
+| Super + B | Notification center |
+| Super + Shift + E | Power menu |
 | Super + 1…0 | Switch workspace |
 | Super + Shift + 1…0 | Move window to workspace |
 
-## Notes
+## Safety and customization
 
-- Existing config files are backed up under `~/.local/share/hypr-simple-backup/`.
-- Official pacman packages only; no AUR packages and no automatic full system upgrade.
-- Review `install.sh` before running. Use `--dry-run` to preview.
-- Set your image path in `~/.config/hypr/hyprpaper.conf`.
-- Monitor layout is automatic by default. Custom monitor settings can be added to `~/.config/hypr/hyprland.conf`.
+- Existing files are backed up under `~/.local/share/hypr-simple-backup/`.
+- Only official pacman packages are used. No AUR and no automatic full system upgrade.
+- The installer saves a timestamped backup before replacing existing config files.
+- Wallpaper: `~/.local/share/backgrounds/hypr-simple.svg`.
+- Original SVG assets: `assets/`.
+- Review `install.sh` and use `--dry-run` before installation.
 
 ## License
 

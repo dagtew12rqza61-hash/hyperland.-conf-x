@@ -1,7 +1,6 @@
-window { margin: 0; border: 2px solid #e6001a; border-radius: 12px; background-color: #0b111c; color: #e8edf5; font-family: "JetBrainsMono Nerd Font"; }
-#input { margin: 12px; border: 1px solid #343b49; border-radius: 8px; background: #171f2d; color: #fff; padding: 10px; }
-#inner-box { margin: 4px; }
-#outer-box { margin: 6px; }
-#scroll { margin: 4px; }
-#entry { padding: 9px; border-radius: 7px; }
-#entry:selected { background: #9e0012; color: #fff; }
+window { margin: 0; border: 1px solid rgba(255,82,103,.72); border-radius: 16px; background: rgba(8,12,20,.97); color: #e8edf5; font-family: "JetBrainsMono Nerd Font"; box-shadow: 0 18px 60px rgba(0,0,0,.48); }
+#input { margin: 14px; border: 1px solid #343b49; border-radius: 10px; background: #121a27; color: #fff; padding: 12px 14px; }
+#inner-box { margin: 4px 10px 10px; } #outer-box { margin: 6px; } #scroll { margin: 4px; }
+#entry { padding: 11px 12px; border-radius: 9px; }
+#entry:selected { background: linear-gradient(90deg,#9e0012,#650d1a); color: #fff; }
+#text { margin: 0 8px; }
