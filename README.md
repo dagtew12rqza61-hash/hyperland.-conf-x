@@ -5,7 +5,7 @@ A clean, lightweight desktop-style setup for **Arch Linux and Arch-based systems
 ## Included
 
 - Hyprland compositor with red / graphite theme
-- Waybar panel: workspaces, active window, clock, network, audio, brightness, battery and tray
+- Waybar panel with clickable icon buttons: app menu, terminal, files, browser, appearance settings, screenshot, notifications and power; plus workspaces, clock, network, audio, brightness, battery and tray
 - Wofi application launcher
 - SwayNotificationCenter notification center and a Wofi power menu
 - Hyprlock lock screen and Hypridle idle management
