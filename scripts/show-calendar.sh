@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-export LC_ALL="${LC_TIME:-ru_RU.UTF-8}"
-if ! command -v wofi >/dev/null 2>&1; then
-  notify-send "HYPR SIMPLE" "Для календаря нужен Wofi."
+if ! command -v zenity >/dev/null 2>&1; then
+  command -v notify-send >/dev/null 2>&1 && notify-send "HYPR SIMPLE" "Календарь требует zenity. Обновите проект и установите зависимости."
   exit 1
 fi
-if command -v cal >/dev/null 2>&1; then
-  { date '+%B %Y'; printf '\n'; cal -3; } | wofi --dmenu --prompt "Календарь" --width 390 --height 280 --location center --no-actions
-else
-  date '+%A, %d %B %Y' | wofi --dmenu --prompt "Сегодня" --width 390 --height 100 --location center --no-actions
+today="$(date +%Y-%m-%d)"
+locale="${LC_TIME:-ru_RU.UTF-8}"
+export LC_ALL="$locale"
+selected="$(zenity --calendar --title="Календарь" --text="Сегодня: $(date '+%A, %d %B %Y')" --date-format="%Y-%m-%d" --width=370 --height=330 2>/dev/null)" || exit 0
+if [[ -n "$selected" ]] && command -v notify-send >/dev/null 2>&1; then
+  if [[ "$selected" == "$today" ]]; then
+    notify-send "Календарь" "Сегодня, $selected"
+  else
+    notify-send "Выбрана дата" "$selected"
+  fi
 fi
