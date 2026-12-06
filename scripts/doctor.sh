@@ -42,7 +42,7 @@ if command -v pacman >/dev/null 2>&1 && pacman -Qq adwaita-gtk3 >/dev/null 2>&1;
 else
   bad "Adwaita GTK theme missing; dark calendar appearance is not guaranteed"
 fi
-if command -v locale >/dev/null 2>&1 && locale -a 2>/dev/null | grep -Eiq "^ru_RU\.(utf8|UTF-8)$"; then
+if { command -v locale >/dev/null 2>&1 && locale -a 2>/dev/null | grep -Eiq "^ru_RU\.(utf8|UTF-8)$"; } || [[ -f "$HOME/.local/share/locale/ru_RU.UTF-8/LC_TIME" ]]; then
   ok "Russian date locale installed"
 else
   note "ru_RU.UTF-8 locale missing; calendar month and weekday names may not be Russian"
