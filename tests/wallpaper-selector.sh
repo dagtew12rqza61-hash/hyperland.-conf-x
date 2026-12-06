@@ -4,8 +4,8 @@ ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf -- "$TMP"' EXIT
 mkdir -p "$TMP/bin" "$TMP/home/.local/share/backgrounds" "$TMP/runtime"
-: > "$TMP/home/.local/share/backgrounds/hypr-simple.png"
-: > "$TMP/home/.local/share/backgrounds/mazda-3-tcr-1600x900.webp"
+printf 'fallback-test' > "$TMP/home/.local/share/backgrounds/hypr-simple.png"
+printf 'mazda-test' > "$TMP/home/.local/share/backgrounds/mazda-3-tcr-1600x900.webp"
 cat > "$TMP/bin/hyprctl" <<'MOCK'
 #!/usr/bin/env bash
 printf '%s\n' '[{"name":"DP-1","width":1600,"height":900},{"name":"HDMI-A-1","width":1920,"height":1080}]'
