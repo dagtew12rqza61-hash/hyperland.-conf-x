@@ -1,6 +1,6 @@
 {
   "id": "hypr-simple-dock",
-  "layer": "overlay",
+  "layer": "top",
   "position": "bottom",
   "height": 66,
   "margin": "0 0 8px 0",
@@ -37,7 +37,7 @@
     "format": "⋯",
     "tooltip": true,
     "tooltip-format": "Действия с активным окном",
-    "on-click": "bash -lc 'exec \"$HOME/.local/bin/hypr-simple-window-menu\"'"
+    "on-click": "bash -c 'exec \"$HOME/.local/bin/hypr-simple-window-menu\"'"
   },
   "custom/launcher": {
     "format": "󰍉",
@@ -73,6 +73,6 @@
     "format": "",
     "tooltip": true,
     "tooltip-format": "Питание",
-    "on-click": "bash \"$HOME/.config/hypr/power-menu.sh\""
+    "on-click": "bash -c 'exec \"$HOME/.config/hypr/power-menu.sh\"'"
   }
-}\n
+}
