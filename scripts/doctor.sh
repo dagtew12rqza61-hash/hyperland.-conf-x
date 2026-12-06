@@ -20,8 +20,8 @@ if command -v Hyprland >/dev/null 2>&1; then
     note "cannot parse Hyprland version"
   fi
 fi
-for f in hypr/hyprpaper.conf hypr/hyprlock.conf hypr/hypridle.conf waybar/config waybar/dock.json swaync/config.json; do
-  if [[ -s "$C/$f" ]]; then ok "config: $f"; else bad "missing or empty: $C/$f"; fi
+for f in hypr/hyprpaper.conf hypr/hyprlock.conf hypr/hypridle.conf waybar/config waybar/dock.json swaync/config.json wofi/config; do
+  if [[ -s "$C/$f" ]]; then ok "config: $f"; else bad "missing or empty: $f"; fi
 done
 if command -v python3 >/dev/null 2>&1; then
   for f in "$C/waybar/config" "$C/waybar/dock.json" "$C/swaync/config.json"; do
@@ -32,18 +32,21 @@ if [[ -s "$HOME/.local/share/backgrounds/hypr-simple.png" ]]; then ok "wallpaper
 for helper in hypr-simple-calendar hypr-simple-window-menu; do
   if [[ -x "$HOME/.local/bin/$helper" ]]; then ok "helper installed: $helper"; else bad "missing helper: $helper"; fi
 done
-if pacman -Qq papirus-icon-theme >/dev/null 2>&1; then ok "Papirus icon theme installed"; else note "Papirus icon theme missing; application icons may fall back"; fi
-if [[ -s "$C/wofi/config" ]] && grep -q '^allow_images=trueif [[ -x "$HOME/.local/bin/hypr-simple-set-language" ]]; then ok "language switcher installed"; else note "language switcher not installed"; fi
-if command -v hyprctl >/dev/null 2>&1 && [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
-  errors="$(hyprctl configerrors 2>&1)"
-  if [[ -z "$errors" || "$errors" == "[]" ]]; then ok "Hyprland reports no config errors"; else printf '%s\n' "$errors"; bad "Hyprland config errors"; fi
+if command -v pacman >/dev/null 2>&1 && pacman -Qq papirus-icon-theme >/dev/null 2>&1; then
+  ok "Papirus icon theme installed"
 else
-  note "Hyprland runtime check skipped (run this inside a Hyprland session)"
+  note "Papirus icon theme missing; application icons may fall back"
 fi
-printf '\nSummary: %s failure(s), %s warning(s).\n' "$fail" "$warn"
-(( fail == 0 ))
- "$C/wofi/config"; then ok "Wofi application icons enabled"; else bad "Wofi image support is not configured"; fi
-if [[ -s "$C/waybar/dock.json" ]] && grep -q '"layer": "overlay"' "$C/waybar/dock.json"; then ok "dock uses overlay layer"; else note "dock overlay layer is not configured"; fi
+if [[ -s "$C/wofi/config" ]] && grep -q '^allow_images=true$' "$C/wofi/config"; then
+  ok "Wofi application icons enabled"
+else
+  bad "Wofi image support is not configured"
+fi
+if [[ -s "$C/waybar/dock.json" ]] && grep -q '"layer": "overlay"' "$C/waybar/dock.json"; then
+  ok "dock uses overlay layer"
+else
+  note "dock overlay layer is not configured"
+fi
 if [[ -x "$HOME/.local/bin/hypr-simple-set-language" ]]; then ok "language switcher installed"; else note "language switcher not installed"; fi
 if command -v hyprctl >/dev/null 2>&1 && [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
   errors="$(hyprctl configerrors 2>&1)"
