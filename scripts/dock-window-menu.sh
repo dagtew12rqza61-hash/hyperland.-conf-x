@@ -7,7 +7,7 @@ notify() {
   fi
 }
 
-for cmd in hyprctl wofi python3; do
+for cmd in hyprctl wofi python3 flock; do
   if ! command -v "$cmd" >/dev/null 2>&1; then
     notify "Меню окон" "Не найдена команда: $cmd"
     exit 127
@@ -32,6 +32,8 @@ if [[ -z "$target" || ! "$target" =~ ^0x[[:xdigit:]]+$ ]]; then
   exit 0
 fi
 
+window="address:$target"
+
 choice="$(
   printf '%s\n' \
     "Переключить плавающий режим" \
@@ -48,15 +50,16 @@ choice="$(
 )" || exit 0
 [[ -n "$choice" && "$choice" != "Отмена" ]] || exit 0
 
-dispatch() {
+dispatch_lua() {
+  local expression="$1"
   local output
-  if ! output="$(hyprctl dispatch "$@" 2>&1)"; then
-    printf '%s | dispatch %q | %s\n' "$(date -Is)" "$*" "$output" >&9
+  if ! output="$(hyprctl dispatch "$expression" 2>&1)"; then
+    printf '%s | %s | %s\n' "$(date -Is)" "$expression" "$output" >&9
     notify "Меню окон: ошибка" "$output"
     return 1
   fi
-  if grep -Eqi 'invalid|not found|failed|error' <<<"$output"; then
-    printf '%s | dispatch %q | %s\n' "$(date -Is)" "$*" "$output" >&9
+  if grep -Eqi '(^|[[:space:]])(invalid|not found|failed|error):?|expected a dispatcher' <<<"$output"; then
+    printf '%s | %s | %s\n' "$(date -Is)" "$expression" "$output" >&9
     notify "Меню окон: ошибка" "$output"
     return 1
   fi
@@ -64,32 +67,33 @@ dispatch() {
 
 case "$choice" in
   "Закрыть это окно")
-    dispatch closewindow "address:$target"
+    dispatch_lua "hl.dsp.window.close({ window = '$window' })"
     ;;
   "Переключить плавающий режим")
-    dispatch focuswindow "address:$target" && dispatch togglefloating
+    dispatch_lua "hl.dsp.window.float({ window = '$window' })"
     ;;
   "Развернуть / восстановить")
-    dispatch focuswindow "address:$target" && dispatch fullscreen
+    dispatch_lua "hl.dsp.window.fullscreen({ window = '$window' })"
     ;;
   "Закрепить / открепить окно")
-    dispatch focuswindow "address:$target"
-    if [[ "$floating" != "1" ]]; then dispatch togglefloating; fi
-    dispatch pin
+    if [[ "$floating" != "1" ]]; then
+      dispatch_lua "hl.dsp.window.float({ window = '$window', action = 'on' })"
+    fi
+    dispatch_lua "hl.dsp.window.pin({ window = '$window' })"
     ;;
   "Переместить на рабочий стол 1")
-    dispatch movetoworkspace "1,address:$target"
+    dispatch_lua "hl.dsp.window.move({ workspace = '1', window = '$window' })"
     ;;
   "Переместить на рабочий стол 2")
-    dispatch movetoworkspace "2,address:$target"
+    dispatch_lua "hl.dsp.window.move({ workspace = '2', window = '$window' })"
     ;;
   "Переместить на рабочий стол 3")
-    dispatch movetoworkspace "3,address:$target"
+    dispatch_lua "hl.dsp.window.move({ workspace = '3', window = '$window' })"
     ;;
   "Переместить на рабочий стол 4")
-    dispatch movetoworkspace "4,address:$target"
+    dispatch_lua "hl.dsp.window.move({ workspace = '4', window = '$window' })"
     ;;
   "Переместить на рабочий стол 5")
-    dispatch movetoworkspace "5,address:$target"
+    dispatch_lua "hl.dsp.window.move({ workspace = '5', window = '$window' })"
     ;;
 esac
