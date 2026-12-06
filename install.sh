@@ -98,7 +98,7 @@ HYPR_VERSION_LINE="$(Hyprland --version 2>/dev/null || hyprctl version 2>/dev/nu
 HYPR_VERSION="$(grep -oE '[0-9]+\.[0-9]+\.[0-9]+' <<< "$HYPR_VERSION_LINE" | head -n1)"
 [[ -n "$HYPR_VERSION" ]] || { echo "Cannot detect installed Hyprland version." >&2; exit 1; }
 HYPR_CONFIG_NAME="$("$ROOT/scripts/select-hypr-config.sh" "$HYPR_VERSION")"
-printf 'Detected Hyprland %s; installing %s.\\n' "$HYPR_VERSION" "$HYPR_CONFIG_NAME"
+printf 'Detected Hyprland %s; installing %s.\n' "$HYPR_VERSION" "$HYPR_CONFIG_NAME"
 while IFS= read -r -d "" src; do
   rel="${src#"$ROOT/config/"}"
   [[ "$rel" == "hypr/hyprland.conf" || "$rel" == "hypr/hyprland.lua" ]] && continue

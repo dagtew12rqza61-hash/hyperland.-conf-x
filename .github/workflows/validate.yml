@@ -26,5 +26,7 @@ jobs:
               json.loads(path.read_text(encoding="utf-8"))
               print("OK", path)
           PY
-      - name: Validate Hyprland Lua config\n        run: luac -p config/hypr/hyprland.lua\n      - name: Smoke test
+      - name: Validate Hyprland Lua config
+        run: luac -p config/hypr/hyprland.lua
+      - name: Smoke test
         run: bash tests/smoke.sh
