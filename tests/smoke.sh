@@ -13,15 +13,20 @@ for f in files:
 wofi=(root/"config/wofi/config").read_text(encoding="utf-8")
 assert "allow_images=true" in wofi, "Wofi image support is disabled"
 dock=json.loads((root/"config/waybar/dock.json").read_text(encoding="utf-8"))
-assert dock.get("layer") == "overlay", "Dock must use overlay layer"
+assert dock.get("layer") == "top", "Dock must stay above windows on the top layer"
 assert dock.get("exclusive") is True, "Dock must reserve its screen area"
 assert dock["wlr/taskbar"].get("on-click-right") == "minimize-raise", "Taskbar right-click must use a supported Waybar action"
 assert "custom/window-menu" in dock["modules-center"], "Dedicated window menu button is missing"
-assert dock["custom/window-menu"].get("on-click") == "~/.local/bin/hypr-simple-window-menu", "Window menu action is not wired"
+assert "hypr-simple-window-menu" in dock["custom/window-menu"].get("on-click","") and "bash" in dock["custom/window-menu"].get("on-click",""), "Window menu must use a shell-expanded launcher"
 calendar=(root/"scripts/show-calendar.sh").read_text(encoding="utf-8")
 assert "zenity --calendar" in calendar, "Interactive calendar is missing"
+assert 'GTK_THEME="Adwaita:dark"' in calendar, "Calendar must force a dark GTK theme"
+assert 'LANGUAGE="ru:ru_RU"' in calendar, "Calendar must request Russian translations"
+assert "LC_TIME" in calendar, "Calendar must set the date locale"
 window_menu=(root/"scripts/dock-window-menu.sh").read_text(encoding="utf-8")
 assert "closewindow" in window_menu and "address:$target" in window_menu, "Window menu must target the selected window"
+assert "flock -n 9" in window_menu, "Window menu must prevent duplicate instances"
+assert "^0x[[:xdigit:]]+$" in window_menu, "Window menu must validate the target address"
 wallpapers=list((root/"assets/wallpapers").glob("*.svg"))
 assert len(wallpapers) >= 3, "Expected at least three extra wallpapers"
 for wallpaper in wallpapers:
