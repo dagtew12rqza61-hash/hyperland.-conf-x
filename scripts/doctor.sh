@@ -37,10 +37,10 @@ if command -v pacman >/dev/null 2>&1 && pacman -Qq papirus-icon-theme >/dev/null
 else
   note "Papirus icon theme missing; application icons may fall back"
 fi
-if command -v pacman >/dev/null 2>&1 && pacman -Qq adwaita-gtk3 >/dev/null 2>&1; then
-  ok "Adwaita GTK theme installed"
+if command -v pacman >/dev/null 2>&1 && pacman -Qq gtk3 >/dev/null 2>&1; then
+  ok "GTK 3 with built-in Adwaita theme installed"
 else
-  bad "Adwaita GTK theme missing; dark calendar appearance is not guaranteed"
+  bad "GTK 3 missing; dark calendar appearance is not guaranteed"
 fi
 if { command -v locale >/dev/null 2>&1 && locale -a 2>/dev/null | grep -Eiq "^ru_RU\.(utf8|UTF-8)$"; } || [[ -f "$HOME/.local/share/locale/ru_RU.UTF-8/LC_TIME" ]]; then
   ok "Russian date locale installed"
