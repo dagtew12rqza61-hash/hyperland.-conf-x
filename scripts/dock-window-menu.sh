@@ -46,7 +46,7 @@ choice="$(
     "Переместить на рабочий стол 5" \
     "Закрыть это окно" \
     "Отмена" |
-    wofi --dmenu --prompt "ОКНО · ДЕЙСТВИЯ" --width 410 --height 440 --location center --cache-file /dev/null
+    wofi --dmenu --prompt "ОКНО · ДЕЙСТВИЯ" --width 410 --height 440 --location center --cache-file /dev/null --key-cancel Escape
 )" || exit 0
 [[ -n "$choice" && "$choice" != "Отмена" ]] || exit 0
 
