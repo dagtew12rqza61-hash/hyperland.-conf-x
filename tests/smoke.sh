@@ -34,6 +34,13 @@ assert '+ M"' in lua and "hypr-simple-window-menu" in lua, "Window menu keyboard
 assert '+ SHIFT + C"' in lua and "hypr-simple-calendar" in lua, "Calendar keyboard shortcut is missing"
 assert "hl.dsp.window.float" in window_menu and "action = 'on'" in window_menu, "Pin action must convert tiled windows to floating safely"
 assert "flock -n 9" in window_menu, "Window menu must prevent duplicate instances"
+app_menu=(root/"scripts/toggle-app-menu.sh").read_text(encoding="utf-8")
+power_menu=(root/"config/hypr/power-menu.sh").read_text(encoding="utf-8")
+assert "hypr-simple-app-menu" in dock["custom/launcher"].get("on-click",""), "Launcher must use the toggle helper"
+assert "power-menu.sh" in dock["custom/power"].get("on-click",""), "Power button must use the toggle script"
+for menu_name, menu in (("app",app_menu),("power",power_menu)):
+    assert "flock -x 9" in menu and "kill -TERM" in menu and "pid_file" in menu, f"{menu_name} menu must be single-instance and toggle on repeated click"
+assert "hypr-simple-app-menu" in (root/"install.sh").read_text(encoding="utf-8"), "Application menu helper must be installed and backed up"
 assert "hl.dsp.window.move" in window_menu and "hl.dsp.window.fullscreen" in window_menu, "Window actions must use the Lua dispatcher API"
 assert "^0x[[:xdigit:]]+$" in window_menu, "Window menu must validate the target address"
 wallpapers=list((root/"assets/wallpapers").glob("*.svg"))
