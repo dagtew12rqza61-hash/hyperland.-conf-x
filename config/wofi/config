@@ -1,0 +1,10 @@
+show=drun
+allow_images=true
+image_size=32
+width=560
+height=480
+location=center
+prompt=Приложения
+matching=fuzzy
+insensitive=true
+gtk_dark=true
