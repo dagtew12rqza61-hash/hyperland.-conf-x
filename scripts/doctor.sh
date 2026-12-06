@@ -28,8 +28,9 @@ if command -v python3 >/dev/null 2>&1; then
     if [[ -s "$f" ]] && python3 -m json.tool "$f" >/dev/null 2>&1; then ok "valid JSON: $f"; else bad "invalid JSON: $f"; fi
   done
 fi
-if [[ -s "$HOME/.local/share/backgrounds/hypr-simple.png" ]]; then ok "wallpaper installed"; else note "wallpaper not found"; fi
-for helper in hypr-simple-calendar hypr-simple-window-menu; do
+if [[ -s "$HOME/.local/share/backgrounds/hypr-simple.png" ]]; then ok "fallback wallpaper installed"; else note "fallback wallpaper not found"; fi
+if [[ -s "$HOME/.local/share/backgrounds/mazda-3-tcr-1600x900.webp" ]]; then ok "Mazda 3 TCR 1600x900 wallpaper installed"; else note "Mazda wallpaper asset not installed; 1600x900 uses fallback"; fi
+for helper in hypr-simple-calendar hypr-simple-window-menu hypr-simple-wallpaper; do
   if [[ -x "$HOME/.local/bin/$helper" ]]; then ok "helper installed: $helper"; else bad "missing helper: $helper"; fi
 done
 if command -v pacman >/dev/null 2>&1 && pacman -Qq papirus-icon-theme >/dev/null 2>&1; then
