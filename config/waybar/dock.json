@@ -8,7 +8,16 @@
   "fixed-center": true,
   "exclusive": true,
   "passthrough": false,
-  "modules-center": ["wlr/taskbar", "custom/window-menu", "custom/launcher", "custom/terminal", "custom/files", "custom/screenshot", "custom/notifications", "custom/power"],
+  "modules-center": [
+    "wlr/taskbar",
+    "custom/window-menu",
+    "custom/launcher",
+    "custom/terminal",
+    "custom/files",
+    "custom/screenshot",
+    "custom/notifications",
+    "custom/power"
+  ],
   "wlr/taskbar": {
     "format": "{icon}",
     "icon-size": 30,
@@ -18,18 +27,52 @@
     "on-click": "activate",
     "on-click-middle": "close",
     "on-click-right": "minimize-raise",
-    "ignore-list": ["wofi", "zenity", "swaync"]
+    "ignore-list": [
+      "wofi",
+      "zenity",
+      "swaync"
+    ]
   },
   "custom/window-menu": {
     "format": "⋯",
     "tooltip": true,
     "tooltip-format": "Действия с активным окном",
-    "on-click": "~/.local/bin/hypr-simple-window-menu"
+    "on-click": "bash -lc 'exec \"$HOME/.local/bin/hypr-simple-window-menu\"'"
   },
-  "custom/launcher": {"format": "󰍉", "tooltip": true, "tooltip-format": "Приложения", "on-click": "wofi --show drun --allow-images --image-size 32"},
-  "custom/terminal": {"format": "", "tooltip": true, "tooltip-format": "Терминал", "on-click": "kitty"},
-  "custom/files": {"format": "", "tooltip": true, "tooltip-format": "Файлы", "on-click": "thunar"},
-  "custom/screenshot": {"format": "", "tooltip": true, "tooltip-format": "Снимок области", "on-click": "sh -c 'grim -g \"$(slurp)\" - | wl-copy'"},
-  "custom/notifications": {"format": "", "tooltip": true, "tooltip-format": "Уведомления", "on-click": "swaync-client -t"},
-  "custom/power": {"format": "", "tooltip": true, "tooltip-format": "Питание", "on-click": "bash ~/.config/hypr/power-menu.sh"}
-}
+  "custom/launcher": {
+    "format": "󰍉",
+    "tooltip": true,
+    "tooltip-format": "Приложения",
+    "on-click": "wofi --show drun --allow-images --image-size 32"
+  },
+  "custom/terminal": {
+    "format": "",
+    "tooltip": true,
+    "tooltip-format": "Терминал",
+    "on-click": "kitty"
+  },
+  "custom/files": {
+    "format": "",
+    "tooltip": true,
+    "tooltip-format": "Файлы",
+    "on-click": "thunar"
+  },
+  "custom/screenshot": {
+    "format": "",
+    "tooltip": true,
+    "tooltip-format": "Снимок области",
+    "on-click": "sh -c 'grim -g \"$(slurp)\" - | wl-copy'"
+  },
+  "custom/notifications": {
+    "format": "",
+    "tooltip": true,
+    "tooltip-format": "Уведомления",
+    "on-click": "swaync-client -t"
+  },
+  "custom/power": {
+    "format": "",
+    "tooltip": true,
+    "tooltip-format": "Питание",
+    "on-click": "bash \"$HOME/.config/hypr/power-menu.sh\""
+  }
+}\n
