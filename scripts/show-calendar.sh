@@ -27,8 +27,19 @@ if command -v locale >/dev/null 2>&1; then
     export LC_TIME="$ru_locale"
     export LC_MESSAGES="$ru_locale"
   else
-    export LC_TIME="${LANG:-C.UTF-8}"
-    notify "Календарь" "Русская локаль ru_RU.UTF-8 не найдена. Названия дат могут зависеть от системной локали."
+    locale_dir="$HOME/.local/share/locale"
+    mkdir -p "$locale_dir"
+    if command -v localedef >/dev/null 2>&1 && [[ -r /usr/share/i18n/locales/ru_RU && -r /usr/share/i18n/charmaps/UTF-8.gz ]]; then
+      localedef --no-archive -i ru_RU -f UTF-8 "$locale_dir/ru_RU.UTF-8" >/dev/null 2>&1 || true
+    fi
+    if [[ -f "$locale_dir/ru_RU.UTF-8/LC_TIME" ]]; then
+      export LOCPATH="$locale_dir"
+      export LC_TIME="ru_RU.UTF-8"
+      export LC_MESSAGES="ru_RU.UTF-8"
+    else
+      export LC_TIME="${LANG:-C.UTF-8}"
+      notify "Календарь" "Не удалось создать ru_RU.UTF-8. Установите русскую локаль системы."
+    fi
   fi
 fi
 
