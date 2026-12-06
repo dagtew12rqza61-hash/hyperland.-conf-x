@@ -161,7 +161,7 @@ if [[ -f "$CONFIG_DIR/hypr/set-wallpaper.sh" ]]; then
   rm -f "$CONFIG_DIR/hypr/set-wallpaper.sh"
 fi
 mkdir -p "$BACKUP/bin" "$BACKUP/state"
-for helper in hypr-simple-set-language hypr-simple-doctor hypr-simple-calendar hypr-simple-window-menu hypr-simple-app-menu; do
+for helper in hypr-simple-set-language hypr-simple-doctor hypr-simple-calendar hypr-simple-window-menu hypr-simple-app-menu hypr-simple-wallpaper; do
   target="$HOME/.local/bin/$helper"
   if [[ -e "$target" || -L "$target" ]]; then cp -a -- "$target" "$BACKUP/bin/$helper"; fi
   track_target "$target" "$BACKUP/bin/$helper"
@@ -174,6 +174,16 @@ install -m 0755 "$ROOT/scripts/doctor.sh" "$HOME/.local/bin/hypr-simple-doctor"
 install -m 0755 "$ROOT/scripts/show-calendar.sh" "$HOME/.local/bin/hypr-simple-calendar"
 install -m 0755 "$ROOT/scripts/dock-window-menu.sh" "$HOME/.local/bin/hypr-simple-window-menu"
 install -m 0755 "$ROOT/scripts/toggle-app-menu.sh" "$HOME/.local/bin/hypr-simple-app-menu"
+install -m 0755 "$ROOT/scripts/select-wallpaper.sh" "$HOME/.local/bin/hypr-simple-wallpaper"
+if [[ -f "$ROOT/assets/wallpapers/mazda-3-tcr-1600x900.webp" ]]; then
+  target="$WALL_DIR/mazda-3-tcr-1600x900.webp"
+  if [[ -e "$target" || -L "$target" ]]; then
+    mkdir -p "$BACKUP/backgrounds"
+    cp -a -- "$target" "$BACKUP/backgrounds/"
+  fi
+  track_target "$target" "$BACKUP/backgrounds/$(basename "$target")"
+  install -m 0644 "$ROOT/assets/wallpapers/mazda-3-tcr-1600x900.webp" "$target"
+fi
 "$HOME/.local/bin/hypr-simple-set-language" "$LANGUAGE" "$CONFIG_DIR"
 echo "Installation complete."
 echo "Backup: $BACKUP"
