@@ -40,6 +40,7 @@ assert "hypr-simple-app-menu" in dock["custom/launcher"].get("on-click",""), "La
 assert "power-menu.sh" in dock["custom/power"].get("on-click",""), "Power button must use the toggle script"
 for menu_name, menu in (("app",app_menu),("power",power_menu)):
     assert "flock -x 9" in menu and "kill -TERM" in menu and "pid_file" in menu, f"{menu_name} menu must be single-instance and toggle on repeated click"
+assert '"/proc/$old_pid/exe"' in power_menu and '== "wofi"' in power_menu, "Power menu must verify the tracked Wofi executable before toggling"
 assert "hypr-simple-app-menu" in (root/"install.sh").read_text(encoding="utf-8"), "Application menu helper must be installed and backed up"
 assert "hl.dsp.window.move" in window_menu and "hl.dsp.window.fullscreen" in window_menu, "Window actions must use the Lua dispatcher API"
 assert "^0x[[:xdigit:]]+$" in window_menu, "Window menu must validate the target address"
