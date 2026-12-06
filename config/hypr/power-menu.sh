@@ -55,7 +55,7 @@ if [[ -s "$pid_file" ]]; then
   rm -f "$pid_file"
 fi
 
-( exec wofi --dmenu --prompt 'ПИТАНИЕ' --width 320 --lines 5 ) < "$options_file" > "$selection_file" 2>/dev/null &
+( exec wofi --dmenu --prompt 'ПИТАНИЕ' --width 320 --lines 5 --key-cancel Escape ) < "$options_file" > "$selection_file" 2>/dev/null &
 pid=$!
 start_time=""
 for _ in {1..100}; do
