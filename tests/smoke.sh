@@ -45,6 +45,11 @@ assert "power-menu.sh" in dock["custom/power"].get("on-click",""), "Power button
 for menu_name, menu in (("app",app_menu),("power",power_menu)):
     assert "flock -x 9" in menu and "kill -TERM" in menu and "pid_file" in menu, f"{menu_name} menu must be single-instance and toggle on repeated click"
 assert "proc_start_time" in power_menu and "fields[19]" in power_menu, "Power menu must validate PID reuse using /proc start time"
+wallpaper_selector=(root/"scripts/select-wallpaper.sh").read_text(encoding="utf-8")
+assert "1600, 900" in wallpaper_selector and "mazda-3-tcr-1600x900.webp" in wallpaper_selector, "1600x900 monitor must select the Mazda wallpaper"
+assert "hypr-simple.png" in wallpaper_selector and "hyprpaper --config" in wallpaper_selector, "Other resolutions must use fallback wallpaper"
+assert "hypr-simple-wallpaper" in lua, "Hyprland must start the resolution-aware wallpaper selector"
+assert "select-wallpaper.sh" in (root/"install.sh").read_text(encoding="utf-8"), "Wallpaper selector must be installed"
 assert "( exec wofi " in power_menu and "kill -KILL" in power_menu, "Power menu must track the actual Wofi process and force-close if TERM is ignored"
 assert "hypr-simple-app-menu" in (root/"install.sh").read_text(encoding="utf-8"), "Application menu helper must be installed and backed up"
 assert "hl.dsp.window.move" in window_menu and "hl.dsp.window.fullscreen" in window_menu, "Window actions must use the Lua dispatcher API"
