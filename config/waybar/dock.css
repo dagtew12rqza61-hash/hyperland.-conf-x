@@ -17,7 +17,7 @@ window#waybar {
 }
 #taskbar { padding: 0 4px; }
 #taskbar button,
-#custom-launcher, #custom-terminal, #custom-files,
+#custom-window-menu, #custom-launcher, #custom-terminal, #custom-files,
 #custom-screenshot, #custom-notifications, #custom-power {
   min-width: 44px;
   min-height: 44px;
@@ -36,12 +36,13 @@ window#waybar {
   box-shadow: inset 0 -2px #ff5267;
 }
 #taskbar button:hover,
-#custom-launcher:hover, #custom-terminal:hover, #custom-files:hover,
+#custom-window-menu:hover, #custom-launcher:hover, #custom-terminal:hover, #custom-files:hover,
 #custom-screenshot:hover, #custom-notifications:hover, #custom-power:hover {
   color: #fff;
   background: #8f1025;
   border-color: #ff5267;
 }
+#custom-window-menu { color: #ff5267; font-size: 23px; font-weight: bold; }
 #custom-launcher {
   color: #fff;
   background: linear-gradient(135deg, #b50922, #650d1a);
