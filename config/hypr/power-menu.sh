@@ -22,7 +22,7 @@ flock -x 9
 
 if [[ -s "$pid_file" ]]; then
   old_pid="$(<"$pid_file")"
-  if [[ "$old_pid" =~ ^[0-9]+$ ]] && kill -0 "$old_pid" 2>/dev/null && [[ "$(ps -p "$old_pid" -o comm= 2>/dev/null | tr -d ' ')" == "wofi" ]]; then
+  if [[ "$old_pid" =~ ^[0-9]+$ ]] && kill -0 "$old_pid" 2>/dev/null && [[ "$(basename "$(readlink -f "/proc/$old_pid/exe" 2>/dev/null || true)")" == "wofi" ]]; then
     kill -TERM "$old_pid" 2>/dev/null || true
     rm -f "$pid_file"
     exit 0
