@@ -8,8 +8,8 @@ A lightweight Hyprland desktop for Arch Linux and compatible systems.
 - Top Waybar and bottom dock with running-window indicators.
 - Application icons in Wofi and the dock using Papirus-Dark.
 - Dock task click activates; middle click closes; right click minimizes/restores.
-- Dedicated “⋯” button opens actions for the previously focused window: floating mode, fullscreen, pin, move to workspace, and close that exact window.
-- Clicking the clock opens an interactive Zenity calendar with month navigation and weekday headings. GTK calendar highlights the current date.
+- Dedicated “⋯” button captures the active window before opening its menu and offers: floating mode, fullscreen, pin, move to workspace, and close that exact window.
+- Clicking the clock opens a dark Adwaita Zenity calendar with Russian labels and month navigation. Russian month and weekday names use a generated user-local `ru_RU.UTF-8` locale when the system locale is missing.
 - Three additional automotive wallpapers rendered at 1600×900.
 - Wofi, SwayNC, animations, rounded corners and red active-window borders.
 - US/RU/UA layouts with Alt+Shift switching.
