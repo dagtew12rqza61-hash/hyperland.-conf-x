@@ -23,7 +23,7 @@ if [[ -s "$pid_file" ]]; then
   rm -f "$pid_file"
 fi
 
-wofi --show drun --allow-images --image-size 32 </dev/null >/dev/null 2>&1 &
+wofi --show drun --allow-images --image-size 32 --key-cancel Escape </dev/null >/dev/null 2>&1 &
 pid=$!
 printf '%s\n' "$pid" > "$pid_file"
 flock -u 9
