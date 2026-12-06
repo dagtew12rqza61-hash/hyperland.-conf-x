@@ -14,7 +14,6 @@ for cmd in hyprctl wofi python3; do
   fi
 done
 
-runtime="${XDG_RUNTIME_DIR:-/tmp}"
 log_dir="${XDG_STATE_HOME:-$HOME/.local/state}/hypr-simple"
 mkdir -p "$log_dir"
 log_file="$log_dir/window-menu.log"
