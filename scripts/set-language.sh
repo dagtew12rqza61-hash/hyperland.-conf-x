@@ -13,7 +13,7 @@ t={
 "notify":["Уведомления","Сповіщення","Notifications"],"power":["Питание и выход","Живлення та вихід","Power and session"],
 "title":["Уведомления","Сповіщення","Notifications"],"clear":["Очистить","Очистити","Clear"],"dnd":["Не беспокоить","Не турбувати","Do not disturb"],
 "lock":["Блокировка","Блокування","Lock"],"sleep":["Сон","Сон","Suspend"],"logout":["Выйти","Вийти","Log out"],
-"reboot":["Перезагрузка","Перезавантаження","Reboot"],"offpc":["Выключить","Вимкнути","Power off"],"prompt":["Питание","Живлення","Power"]}
+"reboot":["Перезагрузка","Перезавантаження","Reboot"],"offpc":["Выключить","Вимкнути","Power off"],"prompt":["Питание","Живлення","Power"],"window":["Действия с активным окном","Дії з активним вікном","Actions for active window"]}
 i={"ru":0,"uk":1,"en":2}[l]; v=lambda k:t[k][i]
 p=r/"waybar/config"
 if p.exists():
@@ -24,6 +24,7 @@ if p.exists():
 p=r/"waybar/dock.json"
 if p.exists():
  d=json.loads(p.read_text(encoding="utf-8"))
+ if "custom/window-menu" in d: d["custom/window-menu"]["tooltip-format"]=v("window")
  for module,key in [("custom/launcher","apps"),("custom/terminal","term"),("custom/files","files"),("custom/screenshot","shot"),("custom/notifications","notify"),("custom/power","power")]:
   if module in d: d[module]["tooltip-format"]=v(key)
  p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
