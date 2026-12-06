@@ -52,10 +52,10 @@ if [[ -s "$C/wofi/config" ]] && grep -q '^allow_images=true$' "$C/wofi/config"; 
 else
   bad "Wofi image support is not configured"
 fi
-if [[ -s "$C/waybar/dock.json" ]] && grep -q '"layer": "overlay"' "$C/waybar/dock.json"; then
-  ok "dock uses overlay layer"
+if [[ -s "$C/waybar/dock.json" ]] && grep -q '"layer": "top"' "$C/waybar/dock.json"; then
+  ok "dock uses top layer and stays above normal windows"
 else
-  bad "dock overlay layer is not configured"
+  bad "dock top layer is not configured"
 fi
 if [[ -s "$C/waybar/dock.json" ]] && grep -q '"on-click-right": "minimize-raise"' "$C/waybar/dock.json"; then
   ok "taskbar right-click uses supported action"
