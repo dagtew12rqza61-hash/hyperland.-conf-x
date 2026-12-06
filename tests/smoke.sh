@@ -14,15 +14,15 @@ wofi=(root/"config/wofi/config").read_text(encoding="utf-8")
 assert "allow_images=true" in wofi, "Wofi image support is disabled"
 dock=json.loads((root/"config/waybar/dock.json").read_text(encoding="utf-8"))
 assert dock.get("layer") == "top", "Dock must stay above windows on the top layer"
-assert dock.get("exclusive") is True, "Dock must reserve its screen area"
+assert dock.get("exclusive") is True, "Dock must reserve its screen area"\nassert "bash -c" in dock["custom/window-menu"].get("on-click",""), "Window menu must use a shell launcher"
 assert dock["wlr/taskbar"].get("on-click-right") == "minimize-raise", "Taskbar right-click must use a supported Waybar action"
 assert "custom/window-menu" in dock["modules-center"], "Dedicated window menu button is missing"
 assert "hypr-simple-window-menu" in dock["custom/window-menu"].get("on-click","") and "bash" in dock["custom/window-menu"].get("on-click",""), "Window menu must use a shell-expanded launcher"
-calendar=(root/"scripts/show-calendar.sh").read_text(encoding="utf-8")
+top=json.loads((root/"config/waybar/config").read_text(encoding="utf-8"))\nassert "hypr-simple-calendar" in top["clock"].get("on-click",""), "Clock must launch the calendar helper"\ncalendar=(root/"scripts/show-calendar.sh").read_text(encoding="utf-8")
 assert "zenity --calendar" in calendar, "Interactive calendar is missing"
 assert 'GTK_THEME="Adwaita:dark"' in calendar, "Calendar must force a dark GTK theme"
 assert 'LANGUAGE="ru:ru_RU"' in calendar, "Calendar must request Russian translations"
-assert "LC_TIME" in calendar, "Calendar must set the date locale"
+assert "LC_TIME" in calendar, "Calendar must set the date locale"\nassert "localedef --no-archive" in calendar, "Calendar must generate a user-local Russian locale when needed"
 window_menu=(root/"scripts/dock-window-menu.sh").read_text(encoding="utf-8")
 assert "closewindow" in window_menu and "address:$target" in window_menu, "Window menu must target the selected window"
 assert "flock -n 9" in window_menu, "Window menu must prevent duplicate instances"
