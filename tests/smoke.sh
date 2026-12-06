@@ -49,6 +49,9 @@ assert "proc_start_time" in power_menu and "fields[19]" in power_menu, "Power me
 wallpaper_selector=(root/"scripts/select-wallpaper.sh").read_text(encoding="utf-8")
 assert "1600, 900" in wallpaper_selector and "mazda-3-tcr-1600x900.webp" in wallpaper_selector, "1600x900 monitor must select the Mazda wallpaper"
 assert "flock -n 9" in wallpaper_selector and "HYPRLAND_INSTANCE_SIGNATURE" in wallpaper_selector, "Wallpaper selector must be session-scoped and single-instance"
+assert "pgrep -u \"$UID_NUM\" -x hyprpaper" in wallpaper_selector and "pkill -u \"$UID_NUM\" -x hyprpaper" in wallpaper_selector, "Wallpaper selector must only manage current-user hyprpaper processes"
+assert "os.fsync(directory_fd)" in wallpaper_selector, "Wallpaper config replacement must sync its parent directory"
+assert "runtime directory is not owned" in wallpaper_selector and "chmod 700" in wallpaper_selector, "Wallpaper runtime directory must be private and user-owned"
 assert "os.replace(temporary, target)" in wallpaper_selector and "fsync" in wallpaper_selector, "Wallpaper config must be written atomically"
 assert "hypr-simple.png" in wallpaper_selector and "hyprpaper --config" in wallpaper_selector, "Other resolutions must use fallback wallpaper"
 assert "hypr-simple-wallpaper" in lua, "Hyprland must start the resolution-aware wallpaper selector"
