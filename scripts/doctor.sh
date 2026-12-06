@@ -6,7 +6,7 @@ warn=0
 ok() { printf '[ OK ] %s\n' "$1"; }
 bad() { printf '[FAIL] %s\n' "$1"; fail=1; }
 note() { printf '[WARN] %s\n' "$1"; warn=1; }
-for cmd in Hyprland waybar wofi kitty swaync hyprpaper hyprlock hypridle python3 rsvg-convert cal; do
+for cmd in Hyprland waybar wofi kitty swaync hyprpaper hyprlock hypridle python3 rsvg-convert zenity; do
   if command -v "$cmd" >/dev/null 2>&1; then ok "command: $cmd"; else bad "missing command: $cmd"; fi
 done
 if command -v Hyprland >/dev/null 2>&1; then
@@ -45,7 +45,17 @@ fi
 if [[ -s "$C/waybar/dock.json" ]] && grep -q '"layer": "overlay"' "$C/waybar/dock.json"; then
   ok "dock uses overlay layer"
 else
-  note "dock overlay layer is not configured"
+  bad "dock overlay layer is not configured"
+fi
+if [[ -s "$C/waybar/dock.json" ]] && grep -q '"on-click-right": "minimize-raise"' "$C/waybar/dock.json"; then
+  ok "taskbar right-click uses supported action"
+else
+  bad "taskbar right-click action is invalid"
+fi
+if [[ -s "$C/waybar/dock.json" ]] && grep -q '"custom/window-menu"' "$C/waybar/dock.json"; then
+  ok "dedicated window menu button configured"
+else
+  bad "dedicated window menu button missing"
 fi
 if [[ -x "$HOME/.local/bin/hypr-simple-set-language" ]]; then ok "language switcher installed"; else note "language switcher not installed"; fi
 if command -v hyprctl >/dev/null 2>&1 && [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
