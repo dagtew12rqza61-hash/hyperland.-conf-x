@@ -161,7 +161,7 @@ if [[ -f "$CONFIG_DIR/hypr/set-wallpaper.sh" ]]; then
   rm -f "$CONFIG_DIR/hypr/set-wallpaper.sh"
 fi
 mkdir -p "$BACKUP/bin" "$BACKUP/state"
-for helper in hypr-simple-set-language hypr-simple-doctor hypr-simple-calendar hypr-simple-window-menu; do
+for helper in hypr-simple-set-language hypr-simple-doctor hypr-simple-calendar hypr-simple-window-menu hypr-simple-app-menu; do
   target="$HOME/.local/bin/$helper"
   if [[ -e "$target" || -L "$target" ]]; then cp -a -- "$target" "$BACKUP/bin/$helper"; fi
   track_target "$target" "$BACKUP/bin/$helper"
@@ -173,6 +173,7 @@ install -m 0755 "$ROOT/scripts/set-language.sh" "$HOME/.local/bin/hypr-simple-se
 install -m 0755 "$ROOT/scripts/doctor.sh" "$HOME/.local/bin/hypr-simple-doctor"
 install -m 0755 "$ROOT/scripts/show-calendar.sh" "$HOME/.local/bin/hypr-simple-calendar"
 install -m 0755 "$ROOT/scripts/dock-window-menu.sh" "$HOME/.local/bin/hypr-simple-window-menu"
+install -m 0755 "$ROOT/scripts/toggle-app-menu.sh" "$HOME/.local/bin/hypr-simple-app-menu"
 "$HOME/.local/bin/hypr-simple-set-language" "$LANGUAGE" "$CONFIG_DIR"
 echo "Installation complete."
 echo "Backup: $BACKUP"
