@@ -90,6 +90,8 @@ end
 bind(mod .. " + RETURN", terminal)
 bind(mod .. " + E", fileManager)
 bind(mod .. " + D", launcher)
+bind(mod .. " + M", "~/.local/bin/hypr-simple-window-menu")
+bind(mod .. " + SHIFT + C", "~/.local/bin/hypr-simple-calendar")
 bind(mod .. " + Q", "hyprctl dispatch killactive")
 bind(mod .. " + V", "hyprctl dispatch togglefloating")
 bind(mod .. " + F", "hyprctl dispatch fullscreen")
