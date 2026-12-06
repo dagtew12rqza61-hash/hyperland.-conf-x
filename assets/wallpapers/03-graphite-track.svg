@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+ <linearGradient id="b" x2="1" y2="1"><stop stop-color="#06080d"/><stop offset=".6" stop-color="#111925"/><stop offset="1" stop-color="#070a10"/></linearGradient>
+ <linearGradient id="track" x2="0" y2="1"><stop stop-color="#303a49"/><stop offset="1" stop-color="#0a0e15"/></linearGradient>
+ <linearGradient id="paint" x2="0" y2="1"><stop stop-color="#596474"/><stop offset=".5" stop-color="#1b2430"/><stop offset="1" stop-color="#05070b"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="28"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#b)"/>
+<circle cx="1150" cy="300" r="250" fill="#e6001a" opacity=".08" filter="url(#soft)"/>
+<path d="M0 550Q350 380 720 500T1600 420V900H0Z" fill="#141d29"/>
+<path d="M0 680Q400 490 770 630T1600 520" fill="none" stroke="#596779" stroke-width="110" opacity=".22"/>
+<path d="M0 680Q400 490 770 630T1600 520" fill="none" stroke="#e6001a" stroke-width="4" opacity=".75"/>
+<path d="M0 730Q400 540 770 680T1600 570" fill="none" stroke="#f4f6fa" stroke-width="2" opacity=".2"/>
+<g transform="translate(0 20)">
+ <path d="M590 615 660 540 815 500 920 435Q1000 390 1110 420L1235 500 1335 545 1370 615 1320 665 650 685Z" fill="url(#paint)" stroke="#758294" stroke-width="4"/>
+ <path d="M825 500 930 440Q1000 410 1095 432L1200 500Z" fill="#172538" stroke="#65758a" stroke-width="4"/>
+ <path d="M660 600 800 565 850 600 785 635 630 645Z" fill="#e6001a"/>
+ <path d="M1230 545 1325 575 1350 610 1270 625 1205 590Z" fill="#ff314b"/>
+ <path d="M690 655 1290 630" stroke="#d9e0e9" stroke-width="3" opacity=".22"/>
+ <circle cx="800" cy="660" r="58" fill="#030508" stroke="#8995a5" stroke-width="9"/><circle cx="800" cy="660" r="27" fill="#1b2634" stroke="#c1cad5" stroke-width="4"/>
+ <circle cx="1260" cy="635" r="58" fill="#030508" stroke="#8995a5" stroke-width="9"/><circle cx="1260" cy="635" r="27" fill="#1b2634" stroke="#c1cad5" stroke-width="4"/>
+</g>
+<g stroke="#536176" stroke-width="2" opacity=".32"><path d="M90 120h390M90 140h220M1200 170h300M1270 190h230"/></g>
+<g fill="#ff5267"><rect x="90" y="118" width="4" height="34"/><rect x="1200" y="168" width="4" height="34"/></g>
+</svg>
