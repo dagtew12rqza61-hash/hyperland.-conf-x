@@ -11,12 +11,12 @@ command -v python3 >/dev/null 2>&1 || exit 1
 command -v hyprpaper >/dev/null 2>&1 || exit 1
 
 monitors="$(hyprctl monitors -j)"
-python3 - "$WALL_DIR" "$CONFIG" <<'PY' <<<"$monitors"
+HYPR_MONITORS_JSON="$monitors" python3 - "$WALL_DIR" "$CONFIG" <<'PY'
 import json, pathlib, sys, tempfile, os
 wall_dir = pathlib.Path(sys.argv[1]).expanduser()
 target = pathlib.Path(sys.argv[2])
 try:
-    monitors = json.load(sys.stdin)
+    monitors = json.loads(os.environ["HYPR_MONITORS_JSON"])
 except Exception as exc:
     raise SystemExit(f"Cannot read Hyprland monitor data: {exc}")
 if not isinstance(monitors, list) or not monitors:
