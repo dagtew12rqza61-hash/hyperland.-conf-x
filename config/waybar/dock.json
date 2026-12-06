@@ -43,7 +43,7 @@
     "format": "󰍉",
     "tooltip": true,
     "tooltip-format": "Приложения",
-    "on-click": "wofi --show drun --allow-images --image-size 32"
+    "on-click": "bash -c 'exec \"$HOME/.local/bin/hypr-simple-app-menu\"'"
   },
   "custom/terminal": {
     "format": "",
