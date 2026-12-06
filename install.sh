@@ -56,7 +56,7 @@ elif [[ $SKIP_PACKAGES -eq 1 && $DRY_RUN -eq 0 ]]; then
   echo "python3 is required with --skip-packages." >&2
   exit 1
 fi
-PACKAGES=(hyprland waybar wofi kitty thunar swaync hyprlock hypridle hyprpaper xdg-desktop-portal xdg-desktop-portal-hyprland polkit-gnome network-manager-applet pavucontrol wireplumber pipewire pipewire-pulse brightnessctl playerctl grim slurp wl-clipboard python librsvg ttf-jetbrains-mono-nerd ttf-font-awesome)
+PACKAGES=(hyprland waybar wofi kitty thunar swaync hyprlock hypridle hyprpaper xdg-desktop-portal xdg-desktop-portal-hyprland polkit-gnome network-manager-applet pavucontrol wireplumber pipewire pipewire-pulse brightnessctl playerctl grim slurp wl-clipboard python librsvg ttf-jetbrains-mono-nerd ttf-font-awesome papirus-icon-theme util-linux)
 if [[ $SKIP_PACKAGES -eq 0 ]]; then
   if [[ $YES -eq 0 && $DRY_RUN -eq 0 ]]; then
     printf "Packages to install:\n"; printf "  %s\n" "${PACKAGES[@]}"
@@ -115,6 +115,19 @@ if [[ -e "$WALL_DIR/hypr-simple.png" || -L "$WALL_DIR/hypr-simple.png" ]]; then
 fi
 track_target "$WALL_DIR/hypr-simple.png" "$BACKUP/backgrounds/hypr-simple.png"
 mv -f -- "$wall_tmp" "$WALL_DIR/hypr-simple.png"
+while IFS= read -r -d "" wallpaper; do
+  name="$(basename "${wallpaper%.svg}")"
+  target="$WALL_DIR/hypr-simple-$name.png"
+  tmp="$(mktemp "$WALL_DIR/.hypr-simple-extra.XXXXXX.png")"
+  TMP_FILES+=("$tmp")
+  rsvg-convert -w 1600 -h 900 "$wallpaper" -o "$tmp"
+  if [[ -e "$target" || -L "$target" ]]; then
+    mkdir -p "$BACKUP/backgrounds"
+    cp -a -- "$target" "$BACKUP/backgrounds/"
+  fi
+  track_target "$target" "$BACKUP/backgrounds/$(basename "$target")"
+  mv -f -- "$tmp" "$target"
+done < <(find "$ROOT/assets/wallpapers" -maxdepth 1 -type f -name '*.svg' -print0 2>/dev/null | sort -z)
 icon_stage="${ICON_DIR}.new.${BASHPID}"
 icon_old="${ICON_DIR}.old.${BASHPID}"
 STAGE_DIRS+=("$icon_stage" "$icon_old")
@@ -148,7 +161,7 @@ if [[ -f "$CONFIG_DIR/hypr/set-wallpaper.sh" ]]; then
   rm -f "$CONFIG_DIR/hypr/set-wallpaper.sh"
 fi
 mkdir -p "$BACKUP/bin" "$BACKUP/state"
-for helper in hypr-simple-set-language hypr-simple-doctor; do
+for helper in hypr-simple-set-language hypr-simple-doctor hypr-simple-calendar hypr-simple-window-menu; do
   target="$HOME/.local/bin/$helper"
   if [[ -e "$target" || -L "$target" ]]; then cp -a -- "$target" "$BACKUP/bin/$helper"; fi
   track_target "$target" "$BACKUP/bin/$helper"
@@ -158,6 +171,8 @@ if [[ -e "$lang_state" || -L "$lang_state" ]]; then cp -a -- "$lang_state" "$BAC
 track_target "$lang_state" "$BACKUP/state/language"
 install -m 0755 "$ROOT/scripts/set-language.sh" "$HOME/.local/bin/hypr-simple-set-language"
 install -m 0755 "$ROOT/scripts/doctor.sh" "$HOME/.local/bin/hypr-simple-doctor"
+install -m 0755 "$ROOT/scripts/show-calendar.sh" "$HOME/.local/bin/hypr-simple-calendar"
+install -m 0755 "$ROOT/scripts/dock-window-menu.sh" "$HOME/.local/bin/hypr-simple-window-menu"
 "$HOME/.local/bin/hypr-simple-set-language" "$LANGUAGE" "$CONFIG_DIR"
 echo "Installation complete."
 echo "Backup: $BACKUP"
