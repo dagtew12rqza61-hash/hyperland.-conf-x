@@ -56,7 +56,7 @@ elif [[ $SKIP_PACKAGES -eq 1 && $DRY_RUN -eq 0 ]]; then
   echo "python3 is required with --skip-packages." >&2
   exit 1
 fi
-PACKAGES=(hyprland waybar wofi kitty thunar swaync hyprlock hypridle hyprpaper xdg-desktop-portal xdg-desktop-portal-hyprland polkit-gnome network-manager-applet pavucontrol wireplumber pipewire pipewire-pulse brightnessctl playerctl grim slurp wl-clipboard python librsvg ttf-jetbrains-mono-nerd ttf-font-awesome papirus-icon-theme util-linux zenity adwaita-gtk3 libnotify)
+PACKAGES=(hyprland waybar wofi kitty thunar swaync hyprlock hypridle hyprpaper xdg-desktop-portal xdg-desktop-portal-hyprland polkit-gnome network-manager-applet pavucontrol wireplumber pipewire pipewire-pulse brightnessctl playerctl grim slurp wl-clipboard python librsvg ttf-jetbrains-mono-nerd ttf-font-awesome papirus-icon-theme util-linux zenity gtk3 libnotify)
 if [[ $SKIP_PACKAGES -eq 0 ]]; then
   if [[ $YES -eq 0 && $DRY_RUN -eq 0 ]]; then
     printf "Packages to install:\n"; printf "  %s\n" "${PACKAGES[@]}"
