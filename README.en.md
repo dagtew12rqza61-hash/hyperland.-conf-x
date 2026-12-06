@@ -1,15 +1,26 @@
 # HYPR SIMPLE — RED GRAPHITE
 
-A lightweight, polished Hyprland desktop for Arch Linux and compatible systems.
+A lightweight Hyprland desktop for Arch Linux and compatible systems.
 
 ## Features
-- Red graphite theme, custom wallpaper and original SVG icons.
-- Waybar top panel, a bottom dock with running-window indicators, Wofi launcher and SwayNC notification center.
-- Animations, rounded corners, subtle blur and red active-window borders.
-- Russian, Ukrainian and English interface.
-- Installer with timestamped backups, an exclusive lock, validation, dry-run and rollback on deployment errors.
+
+- Red graphite theme, custom wallpaper and SVG icons.
+- Top Waybar and bottom dock with running-window indicators.
+- Wofi, SwayNC, animations, rounded corners and red active-window borders.
+- US/RU/UA layouts with Alt+Shift switching.
+- RU/UK/EN interface.
+- Automatic config format selection based on the installed Hyprland version.
+- Timestamped backups, installer lock and rollback on deployment errors.
+
+## Compatibility
+
+- Hyprland 0.55 and newer: native `hyprland.lua`.
+- Hyprland older than 0.55: legacy `hyprland.conf`.
+
+Before replacing the active config, the installer backs it up to `~/.local/share/hypr-simple-backup/`. Existing backups are never removed. The inactive config format is left untouched.
 
 ## Install
+
 Run as your normal user, never with sudo:
 
 ```bash
@@ -18,17 +29,12 @@ cd hyperland.-conf-x
 ./install.sh --lang en
 ```
 
-Change language: `hypr-simple-set-language en`, `hypr-simple-set-language ru`, `hypr-simple-set-language uk` or `hypr-simple-set-language auto`.
+Preview without changes: `./install.sh --dry-run`.
+Skip package installation: `./install.sh --skip-packages`.
+Diagnostics: `~/.local/bin/hypr-simple-doctor`.
 
-Preview changes with `./install.sh --dry-run`; skip packages with `./install.sh --skip-packages`.
-
-## Shortcuts
-- Super+Enter — terminal; Super+E — files; Super+D — app launcher.
-- Super+Q — close window; Super+L — lock.
-- Super+Shift+S — screenshot; Super+B — notifications.
-- Super+Shift+E — power menu.
-
-Backups: `~/.local/share/hypr-simple-backup/`.
+Log out and back into Hyprland after installation to start all desktop components.
 
 ## License
+
 MIT

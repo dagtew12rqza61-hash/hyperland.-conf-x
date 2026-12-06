@@ -94,10 +94,17 @@ install_config() {
     printf "[skip] unchanged %s\n" "$dst"
   fi
 }
+HYPR_VERSION_LINE="$(Hyprland --version 2>/dev/null || hyprctl version 2>/dev/null || true)"
+HYPR_VERSION="$(grep -oE '[0-9]+\\.[0-9]+\\.[0-9]+' <<< "$HYPR_VERSION_LINE" | head -n1)"
+[[ -n "$HYPR_VERSION" ]] || { echo "Cannot detect installed Hyprland version." >&2; exit 1; }
+HYPR_CONFIG_NAME="$("$ROOT/scripts/select-hypr-config.sh" "$HYPR_VERSION")"
+printf 'Detected Hyprland %s; installing %s.\\n' "$HYPR_VERSION" "$HYPR_CONFIG_NAME"
 while IFS= read -r -d "" src; do
   rel="${src#"$ROOT/config/"}"
+  [[ "$rel" == "hypr/hyprland.conf" || "$rel" == "hypr/hyprland.lua" ]] && continue
   install_config "$src" "$CONFIG_DIR/$rel"
 done < <(find "$ROOT/config" -type f -print0 | sort -z)
+install_config "$ROOT/config/hypr/$HYPR_CONFIG_NAME" "$CONFIG_DIR/hypr/$HYPR_CONFIG_NAME"
 mkdir -p "$WALL_DIR" "$(dirname "$ICON_DIR")" "$HOME/.local/bin"
 wall_tmp="$(mktemp "$WALL_DIR/.hypr-simple.XXXXXX.png")"
 TMP_FILES+=("$wall_tmp")
@@ -156,5 +163,6 @@ echo "Installation complete."
 echo "Backup: $BACKUP"
 echo "Wallpaper: $WALL_DIR/hypr-simple.png"
 echo "Icons: $ICON_DIR"
-echo "Diagnostics: hypr-simple-doctor"
+echo "Hyprland config: $CONFIG_DIR/hypr/$HYPR_CONFIG_NAME"
+echo "Diagnostics: $HOME/.local/bin/hypr-simple-doctor"
 echo "Log out and select Hyprland, or start it with: Hyprland"

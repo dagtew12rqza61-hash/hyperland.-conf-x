@@ -9,11 +9,22 @@ note() { printf '[WARN] %s\n' "$1"; warn=1; }
 for cmd in Hyprland waybar wofi kitty swaync hyprpaper hyprlock hypridle python3 rsvg-convert; do
   if command -v "$cmd" >/dev/null 2>&1; then ok "command: $cmd"; else bad "missing command: $cmd"; fi
 done
-for f in hypr/hyprland.conf hypr/hyprpaper.conf hypr/hyprlock.conf hypr/hypridle.conf waybar/config swaync/config.json; do
+if command -v Hyprland >/dev/null 2>&1; then
+  version_line="$(Hyprland --version 2>/dev/null || true)"
+  version="$(grep -oE '[0-9]+\\.[0-9]+\\.[0-9]+' <<< "$version_line" | head -n1)"
+  if [[ "$version" =~ ^([0-9]+)\\.([0-9]+)\\.([0-9]+)$ ]]; then
+    major="${BASH_REMATCH[1]}"; minor="${BASH_REMATCH[2]}"
+    if (( major > 0 || minor >= 55 )); then selected="hyprland.lua"; else selected="hyprland.conf"; fi
+    if [[ -s "$C/hypr/$selected" ]]; then ok "version $version uses $selected"; else bad "version $version requires $C/hypr/$selected"; fi
+  else
+    note "cannot parse Hyprland version"
+  fi
+fi
+for f in hypr/hyprpaper.conf hypr/hyprlock.conf hypr/hypridle.conf waybar/config waybar/dock.json swaync/config.json; do
   if [[ -s "$C/$f" ]]; then ok "config: $f"; else bad "missing or empty: $C/$f"; fi
 done
 if command -v python3 >/dev/null 2>&1; then
-  for f in "$C/waybar/config" "$C/swaync/config.json"; do
+  for f in "$C/waybar/config" "$C/waybar/dock.json" "$C/swaync/config.json"; do
     if [[ -s "$f" ]] && python3 -m json.tool "$f" >/dev/null 2>&1; then ok "valid JSON: $f"; else bad "invalid JSON: $f"; fi
   done
 fi
