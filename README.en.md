@@ -12,7 +12,7 @@ A lightweight Hyprland desktop for Arch Linux and compatible systems.
 - Clicking the clock opens a dark Adwaita Zenity calendar with Russian labels and month navigation. Russian month and weekday names use a generated user-local `ru_RU.UTF-8` locale when the system locale is missing.
 - Three additional automotive wallpapers rendered at 1600×900.
 - Wofi, SwayNC, animations, rounded corners and red active-window borders.
-- US/RU/UA layouts with Alt+Shift switching.
+- US/RU/UA layouts with Alt+Shift switching. Shortcuts: Super+M opens active-window actions; Super+Shift+C opens the calendar.
 - RU/UK/EN interface.
 - Automatic config format selection based on the installed Hyprland version.
 - Timestamped backups, installer lock and rollback on deployment errors.
