@@ -72,7 +72,7 @@
     "format-alt": "  {:%A, %d %B}",
     "tooltip": true,
     "tooltip-format": "<b>{:%A, %d %B %Y}</b>",
-    "on-click": "bash -lc 'exec \"$HOME/.local/bin/hypr-simple-calendar\"'"
+    "on-click": "bash -c 'exec \"$HOME/.local/bin/hypr-simple-calendar\"'"
   },
   "network": {
     "format-wifi": "  {essid}",
@@ -127,6 +127,6 @@
     "format": "",
     "tooltip": true,
     "tooltip-format": "Питание и выход",
-    "on-click": "bash ~/.config/hypr/power-menu.sh"
+    "on-click": "bash -c 'exec \"$HOME/.config/hypr/power-menu.sh\"'"
   }
-}\n
+}
