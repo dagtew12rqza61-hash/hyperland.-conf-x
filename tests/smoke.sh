@@ -6,7 +6,6 @@ bash -n "$ROOT/scripts/set-language.sh"
 bash -n "$ROOT/scripts/doctor.sh"
 bash -n "$ROOT/scripts/select-hypr-config.sh"
 bash "$ROOT/tests/config-selection.sh"
-command -v luac >/dev/null 2>&1 && luac -p "$ROOT/config/hypr/hyprland.lua"
 while IFS= read -r -d "" f; do bash -n "$f"; done < <(find "$ROOT/config" -type f -name '*.sh' -print0)
 python3 - "$ROOT" <<'PY'
 import json,pathlib,sys
@@ -16,5 +15,6 @@ for f in files:
     json.loads(f.read_text(encoding="utf-8"))
 print(f"JSON validation passed: {len(files)} file(s)")
 PY
+luac -p "$ROOT/config/hypr/hyprland.lua"
 "$ROOT/install.sh" --help >/dev/null
 echo "Smoke tests passed."

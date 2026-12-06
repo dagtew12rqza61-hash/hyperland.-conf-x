@@ -11,8 +11,8 @@ for cmd in Hyprland waybar wofi kitty swaync hyprpaper hyprlock hypridle python3
 done
 if command -v Hyprland >/dev/null 2>&1; then
   version_line="$(Hyprland --version 2>/dev/null || true)"
-  version="$(grep -oE '[0-9]+\\.[0-9]+\\.[0-9]+' <<< "$version_line" | head -n1)"
-  if [[ "$version" =~ ^([0-9]+)\\.([0-9]+)\\.([0-9]+)$ ]]; then
+  version="$(grep -oE '[0-9]+\.[0-9]+\.[0-9]+' <<< "$version_line" | head -n1)"
+  if [[ "$version" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
     major="${BASH_REMATCH[1]}"; minor="${BASH_REMATCH[2]}"
     if (( major > 0 || minor >= 55 )); then selected="hyprland.lua"; else selected="hyprland.conf"; fi
     if [[ -s "$C/hypr/$selected" ]]; then ok "version $version uses $selected"; else bad "version $version requires $C/hypr/$selected"; fi

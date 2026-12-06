@@ -95,7 +95,7 @@ install_config() {
   fi
 }
 HYPR_VERSION_LINE="$(Hyprland --version 2>/dev/null || hyprctl version 2>/dev/null || true)"
-HYPR_VERSION="$(grep -oE '[0-9]+\\.[0-9]+\\.[0-9]+' <<< "$HYPR_VERSION_LINE" | head -n1)"
+HYPR_VERSION="$(grep -oE '[0-9]+\.[0-9]+\.[0-9]+' <<< "$HYPR_VERSION_LINE" | head -n1)"
 [[ -n "$HYPR_VERSION" ]] || { echo "Cannot detect installed Hyprland version." >&2; exit 1; }
 HYPR_CONFIG_NAME="$("$ROOT/scripts/select-hypr-config.sh" "$HYPR_VERSION")"
 printf 'Detected Hyprland %s; installing %s.\\n' "$HYPR_VERSION" "$HYPR_CONFIG_NAME"
