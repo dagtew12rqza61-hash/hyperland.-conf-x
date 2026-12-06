@@ -6,7 +6,7 @@ warn=0
 ok() { printf '[ OK ] %s\n' "$1"; }
 bad() { printf '[FAIL] %s\n' "$1"; fail=1; }
 note() { printf '[WARN] %s\n' "$1"; warn=1; }
-for cmd in Hyprland waybar wofi kitty swaync hyprpaper hyprlock hypridle python3 rsvg-convert zenity; do
+for cmd in Hyprland waybar wofi kitty swaync hyprpaper hyprlock hypridle python3 rsvg-convert zenity flock notify-send grim slurp wl-copy wpctl nm-applet; do
   if command -v "$cmd" >/dev/null 2>&1; then ok "command: $cmd"; else bad "missing command: $cmd"; fi
 done
 if command -v Hyprland >/dev/null 2>&1; then
@@ -36,6 +36,16 @@ if command -v pacman >/dev/null 2>&1 && pacman -Qq papirus-icon-theme >/dev/null
   ok "Papirus icon theme installed"
 else
   note "Papirus icon theme missing; application icons may fall back"
+fi
+if command -v pacman >/dev/null 2>&1 && pacman -Qq adwaita-gtk3 >/dev/null 2>&1; then
+  ok "Adwaita GTK theme installed"
+else
+  bad "Adwaita GTK theme missing; dark calendar appearance is not guaranteed"
+fi
+if command -v locale >/dev/null 2>&1 && locale -a 2>/dev/null | grep -Eiq "^ru_RU\.(utf8|UTF-8)$"; then
+  ok "Russian date locale installed"
+else
+  note "ru_RU.UTF-8 locale missing; calendar month and weekday names may not be Russian"
 fi
 if [[ -s "$C/wofi/config" ]] && grep -q '^allow_images=true$' "$C/wofi/config"; then
   ok "Wofi application icons enabled"
