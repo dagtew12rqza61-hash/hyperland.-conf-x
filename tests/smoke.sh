@@ -5,6 +5,7 @@ bash -n "$ROOT/install.sh"
 while IFS= read -r -d "" f; do bash -n "$f"; done < <(find "$ROOT/scripts" "$ROOT/config" -type f -name '*.sh' -print0)
 bash "$ROOT/tests/config-selection.sh"
 bash "$ROOT/tests/power-menu-toggle.sh"
+bash "$ROOT/tests/wallpaper-selector.sh"
 python3 - "$ROOT" <<'PY'
 import json,pathlib,sys
 root=pathlib.Path(sys.argv[1])
@@ -47,6 +48,8 @@ for menu_name, menu in (("app",app_menu),("power",power_menu)):
 assert "proc_start_time" in power_menu and "fields[19]" in power_menu, "Power menu must validate PID reuse using /proc start time"
 wallpaper_selector=(root/"scripts/select-wallpaper.sh").read_text(encoding="utf-8")
 assert "1600, 900" in wallpaper_selector and "mazda-3-tcr-1600x900.webp" in wallpaper_selector, "1600x900 monitor must select the Mazda wallpaper"
+assert "flock -n 9" in wallpaper_selector and "HYPRLAND_INSTANCE_SIGNATURE" in wallpaper_selector, "Wallpaper selector must be session-scoped and single-instance"
+assert "os.replace(temporary, target)" in wallpaper_selector and "fsync" in wallpaper_selector, "Wallpaper config must be written atomically"
 assert "hypr-simple.png" in wallpaper_selector and "hyprpaper --config" in wallpaper_selector, "Other resolutions must use fallback wallpaper"
 assert "hypr-simple-wallpaper" in lua, "Hyprland must start the resolution-aware wallpaper selector"
 assert "select-wallpaper.sh" in (root/"install.sh").read_text(encoding="utf-8"), "Wallpaper selector must be installed"
