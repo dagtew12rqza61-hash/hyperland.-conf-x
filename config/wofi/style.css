@@ -19,15 +19,12 @@ window {
   background: #111a27;
   color: #fff;
 }
-#input:focus {
-  border-color: #e6001a;
-  box-shadow: 0 0 0 1px rgba(230, 0, 26, .25);
-}
+#input:focus { border-color: #e6001a; }
 #scroll { margin: 0 6px 8px; }
 #inner-box { margin: 0; }
 #entry {
-  min-height: 38px;
-  padding: 9px 12px;
+  min-height: 44px;
+  padding: 8px 12px;
   border-radius: 10px;
   color: #cbd4e0;
 }
@@ -37,4 +34,4 @@ window {
 }
 #entry:selected #text { color: #fff; }
 #text { margin: 0 8px; }
-#img { margin-right: 8px; }
+#img { min-width: 32px; min-height: 32px; margin-right: 10px; }
