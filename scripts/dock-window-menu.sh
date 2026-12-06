@@ -25,6 +25,7 @@ active_json="$(hyprctl -j activewindow 2>>"$log_file")" || {
   exit 1
 }
 target="$(python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("address","") if d.get("mapped",True) else "")' <<<"$active_json")"
+floating="$(python3 -c 'import json,sys; print("1" if json.load(sys.stdin).get("floating",False) else "0")' <<<"$active_json")"
 
 if [[ -z "$target" || ! "$target" =~ ^0x[[:xdigit:]]+$ ]]; then
   notify "Меню окон" "Нет активного окна приложения. Сначала выберите окно."
@@ -72,7 +73,9 @@ case "$choice" in
     dispatch focuswindow "address:$target" && dispatch fullscreen
     ;;
   "Закрепить / открепить окно")
-    dispatch focuswindow "address:$target" && dispatch pin
+    dispatch focuswindow "address:$target"
+    if [[ "$floating" != "1" ]]; then dispatch togglefloating; fi
+    dispatch pin
     ;;
   "Переместить на рабочий стол 1")
     dispatch movetoworkspace "1,address:$target"
