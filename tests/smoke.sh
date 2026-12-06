@@ -28,12 +28,13 @@ assert 'LANGUAGE="ru:ru_RU"' in calendar, "Calendar must request Russian transla
 assert "LC_TIME" in calendar, "Calendar must set the date locale"
 assert "localedef --no-archive" in calendar, "Calendar must generate a user-local Russian locale when needed"
 window_menu=(root/"scripts/dock-window-menu.sh").read_text(encoding="utf-8")
-assert "closewindow" in window_menu and "address:$target" in window_menu, "Window menu must target the selected window"
+assert "hl.dsp.window.close" in window_menu and "address:$target" in window_menu, "Window menu must target the selected window"
 lua=(root/"config/hypr/hyprland.lua").read_text(encoding="utf-8")
 assert '+ M"' in lua and "hypr-simple-window-menu" in lua, "Window menu keyboard shortcut is missing"
 assert '+ SHIFT + C"' in lua and "hypr-simple-calendar" in lua, "Calendar keyboard shortcut is missing"
-assert 'get("floating",False)' in window_menu, "Pin action must handle tiled windows safely"
+assert "hl.dsp.window.float" in window_menu and "action = 'on'" in window_menu, "Pin action must convert tiled windows to floating safely"
 assert "flock -n 9" in window_menu, "Window menu must prevent duplicate instances"
+assert "hl.dsp.window.move" in window_menu and "hl.dsp.window.fullscreen" in window_menu, "Window actions must use the Lua dispatcher API"
 assert "^0x[[:xdigit:]]+$" in window_menu, "Window menu must validate the target address"
 wallpapers=list((root/"assets/wallpapers").glob("*.svg"))
 assert len(wallpapers) >= 3, "Expected at least three extra wallpapers"
