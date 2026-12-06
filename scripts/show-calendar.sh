@@ -1,19 +1,55 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
+
+notify() {
+  if command -v notify-send >/dev/null 2>&1; then
+    notify-send --app-name="HYPR SIMPLE" "$1" "$2" || true
+  fi
+}
+
 if ! command -v zenity >/dev/null 2>&1; then
-  command -v notify-send >/dev/null 2>&1 && notify-send "HYPR SIMPLE" "Для календаря установите пакет zenity."
-  exit 1
+  notify "Календарь" "Не найден Zenity. Установите пакет zenity."
+  exit 127
 fi
-today="$(date +%Y-%m-%d)"
+
 day="$(date +%-d)"
 month="$(date +%-m)"
 year="$(date +%Y)"
-export LC_TIME="${LC_TIME:-${LANG:-C.UTF-8}}"
-selected="$(zenity --calendar --title="Календарь" --text="Сегодня: $(date '+%A, %d %B %Y')" --day="$day" --month="$month" --year="$year" --date-format="%Y-%m-%d" --width=390 --height=360 2>/dev/null)" || exit 0
-if [[ -n "$selected" ]] && command -v notify-send >/dev/null 2>&1; then
-  if [[ "$selected" == "$today" ]]; then
-    notify-send "Календарь" "Сегодня, $selected"
+today="$(date +%Y-%m-%d)"
+
+export LANGUAGE="ru:ru_RU"
+export GTK_THEME="Adwaita:dark"
+unset LC_ALL
+
+if command -v locale >/dev/null 2>&1; then
+  ru_locale="$(locale -a 2>/dev/null | awk 'tolower($0)=="ru_ru.utf8" || tolower($0)=="ru_ru.utf-8" {print; exit}')"
+  if [[ -n "$ru_locale" ]]; then
+    export LC_TIME="$ru_locale"
+    export LC_MESSAGES="$ru_locale"
   else
-    notify-send "Выбрана дата" "$selected"
+    export LC_TIME="${LANG:-C.UTF-8}"
+    notify "Календарь" "Русская локаль ru_RU.UTF-8 не найдена. Названия дат могут зависеть от системной локали."
+  fi
+fi
+
+selected="$(
+  zenity --calendar \
+    --title="Календарь" \
+    --text="Сегодня: $(date '+%A, %d %B %Y')" \
+    --day="$day" \
+    --month="$month" \
+    --year="$year" \
+    --date-format="%Y-%m-%d" \
+    --ok-label="Выбрать" \
+    --cancel-label="Закрыть" \
+    --width=420 \
+    --height=380
+)" || exit 0
+
+if [[ -n "$selected" ]]; then
+  if [[ "$selected" == "$today" ]]; then
+    notify "Календарь" "Сегодня: $selected"
+  else
+    notify "Выбрана дата" "$selected"
   fi
 fi
